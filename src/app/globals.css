@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@theme inline {
+  --color-primary: #0b6b32;
+  --color-primary-dark: #08522a;
+  --color-accent: #6db42d;
+  --color-sub: #0a7fdb;
+  --color-base: #f4f6f5;
+  --color-ink: #1a2420;
+  --color-muted: #4a5752;
+  --color-line: #dde3e0;
+  --font-sans: var(--font-noto);
+}
+body {
+  color: var(--color-ink);
+  background: white;
+  font-family: var(--font-noto), sans-serif;
+  line-height: 1.9;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.55;
+  letter-spacing: 0.035em;
+}
+:focus-visible {
+  outline: 3px solid var(--color-sub);
+  outline-offset: 3px;
+}
+::selection {
+  background: #dcebdc;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 3px;
+  background: var(--color-accent);
+}
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 50px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.button-primary {
+  background: var(--color-primary);
+  color: white;
+}
+.button-primary:hover {
+  background: var(--color-primary-dark);
+}
+.button-secondary {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: white;
+}
+.button-secondary:hover {
+  background: var(--color-base);
+}
+.button-ghost {
+  background: white;
+  color: var(--color-primary);
+}
+.button-ghost:hover {
+  background: var(--color-base);
+}
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 0;
+}
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 10px;
+}
+.section {
+  padding-block: 80px;
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 92% 48%, #e7f1e5 0, transparent 48%), #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -18%;
+  top: 5%;
+  width: 65%;
+  height: 90%;
+  border: 1px solid #c9ddcb;
+  border-radius: 50%;
+  transform: rotate(-35deg);
+  pointer-events: none;
+}
+.placeholder-pattern {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 24px,
+    #dce5df 24px,
+    #dce5df 25px
+  );
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #a3afa9;
+  border-radius: 3px;
+  background: white;
+  padding: 12px 14px;
+  line-height: 1.6;
+}
+textarea {
+  min-height: 180px;
+}
+[aria-invalid="true"] {
+  border-color: #b42318 !important;
+}
+@media (min-width: 768px) {
+  .section {
+    padding-block: 112px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
