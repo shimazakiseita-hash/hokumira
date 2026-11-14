@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LOGO, SITE_NAME, nav, ui } from "@/content/site";
+import { LOGO, SITE_NAME, brand, nav, ui } from "@/content/site";
 import Container from "./Container";
 import ButtonLink from "./ButtonLink";
 export default function Header() {
@@ -28,21 +28,30 @@ export default function Header() {
       }
     };
     window.addEventListener("keydown", escape);
+    // PC幅になったらメニューを閉じる
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onResize = () => desktop.matches && setOpenPath(null);
+    desktop.addEventListener("change", onResize);
     return () => {
       document.body.style.overflow = old;
       window.removeEventListener("keydown", escape);
+      desktop.removeEventListener("change", onResize);
     };
   }, [open]);
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
-      <Container className="flex h-20 items-center justify-between gap-4">
-        <Link href="/" aria-label={SITE_NAME} onClick={() => setOpen(false)}>
+      <Container className="flex h-16 items-center md:h-20 justify-between gap-4">
+        <Link href="/" aria-label={SITE_NAME} onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2 whitespace-nowrap">
           <Image
-            {...LOGO}
-            alt={SITE_NAME}
+            {...LOGO.mark}
+            alt=""
             priority
-            className="h-9 w-auto md:h-10"
+            className="h-10 w-auto md:h-12"
           />
+          <span>
+            <span className="block text-[10px] tracking-wider text-primary md:text-xs">{brand.small}</span>
+            <span className="block text-base font-bold leading-tight tracking-wide text-primary md:text-lg">{brand.name}</span>
+          </span>
         </Link>
         <nav aria-label={ui.menu} className="hidden items-center gap-7 md:flex">
           {nav
@@ -66,7 +75,7 @@ export default function Header() {
           aria-controls="mobile-menu"
           aria-label={open ? ui.close : ui.menu}
           onClick={() => setOpen(!open)}
-          className="flex size-11 flex-col items-center justify-center gap-1.5 rounded border border-line md:hidden"
+          className="flex size-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded border border-line md:hidden"
         >
           <span
             className={`h-px w-5 bg-primary transition-transform ${open ? "translate-y-1 rotate-45" : ""}`}
@@ -99,7 +108,7 @@ function MobileMenu({
       id="mobile-menu"
       aria-label={ui.menu}
       hidden={!open}
-      className="absolute top-full max-h-[calc(100svh-5rem)] w-full overflow-y-auto border-b border-line bg-white p-6 shadow-lg md:hidden"
+      className="absolute top-full max-h-[calc(100svh-4rem)] w-full overflow-y-auto border-b border-line bg-white p-6 shadow-lg md:hidden"
     >
       {nav.map((n) => (
         <Link

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
-import { SITE_NAME, seo, ui } from "@/content/site";
+import { SITE_NAME, organization, seo, ui } from "@/content/site";
 import { SITE_URL } from "@/lib/site-url";
+import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -41,6 +42,13 @@ export default function RootLayout({
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
+          }}
+        />
+        <Analytics />
       </body>
     </html>
   );

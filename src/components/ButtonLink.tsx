@@ -14,7 +14,6 @@ export default function ButtonLink({
   return (
     <Link href={href} aria-current={current ? "page" : undefined} className={`button button-${variant}`}>
       {children}
-      <span aria-hidden="true">↗</span>
     </Link>
   );
 }

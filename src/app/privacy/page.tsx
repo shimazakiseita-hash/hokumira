@@ -15,11 +15,11 @@ export default function Privacy() {
         <Container>
           <div className="mx-auto max-w-3xl">
             <p className="mb-12 text-sm text-muted">{privacy.date}</p>
-            {privacy.sections.map((s, i) => (
+            {privacy.sections.map((s) => (
               <section key={s.title} className="mb-10">
                 <h2 className="mb-4 text-xl font-bold">{s.title}</h2>
                 <p>{s.text}</p>
-                {i === 4 && (
+                {"showEmail" in s && (
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
                     className="mt-3 inline-block break-all text-primary underline"

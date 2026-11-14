@@ -10,7 +10,7 @@ export default function SectionHeading({
   return (
     <div className="mb-9">
       <p className="eyebrow">{eyebrow}</p>
-      <Tag className="text-2xl font-bold tracking-wide md:text-4xl">
+      <Tag className="text-2xl font-bold tracking-wide md:text-[2.25rem]">
         {title}
       </Tag>
     </div>

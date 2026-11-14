@@ -21,8 +21,7 @@ export default function ContactForm() {
         <p className="mb-6">{contact.mailNote}</p>
         <a className="button button-primary" href={`mailto:${CONTACT_EMAIL}`}>
           {contact.mailto}
-          <span aria-hidden="true">↗</span>
-        </a>
+            </a>
         <p className="mt-5 break-all text-sm text-muted">{CONTACT_EMAIL}</p>
       </div>
     );
@@ -185,8 +184,7 @@ export default function ContactForm() {
         className="button button-primary disabled:cursor-wait disabled:opacity-60"
       >
         {status === "submitting" ? contact.submitting : contact.submit}
-        <span aria-hidden="true">↗</span>
-      </button>
+        </button>
     </form>
   );
 }

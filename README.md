@@ -26,14 +26,14 @@ Vercel ではこのディレクトリをプロジェクトルートに指定し�
 ## 更新
 
 全表示文言とメタデータは `src/content/site.ts` で編集します。
-正式ロゴは `public/logo.png` を置き換え、同ファイルの `LOGO` の寸法を更新してください。
-仮画像は `python3 scripts/generate-placeholder-assets.py` で再生成できます（Pillow と fontconfig が必要）。正式版への変更時はアイコンとOGP画像も更新してください。
+ロゴの原本は `assets/logo/` に保管します（公開対象外）。
+`python3 scripts/generate-logo-assets.py` で公開用ロゴ、アイコン、OGP画像を再生成できます（Pillow が必要）。生成サイズを変更した場合は `src/content/site.ts` の `LOGO` の寸法も更新してください。
 
 ## TODO
 
 - 連絡先メールアドレスを確定し、`CONTACT_EMAIL` を更新。
 - フォーム送信先を設定し、実際の送受信を確認。
-- 正式ロゴ、アイコン、OGP画像へ差し替え（現在は英字の仮ロゴ）。
+- SVG版があれば差し替え。
 - 実績画像を用意し、`results` の `image` を設定。
 - プライバシーポリシーを協会で確認。
 - 本番ドメイン取得・接続と環境変数の設定。

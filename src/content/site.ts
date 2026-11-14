@@ -1,9 +1,37 @@
+import { SITE_URL } from "@/lib/site-url";
+
 export const SITE_NAME = "一般社団法人北海道未来創生協会";
 // TODO: 連絡先メールアドレス確定待ち
 export const CONTACT_EMAIL = "TODO@example.com";
-export const LOGO = { src: "/logo.png", width: 960, height: 240 };
+export const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.png`,
+  foundingDate: "2026-11-09",
+  address: {
+    "@type": "PostalAddress",
+    postalCode: "107-0061",
+    addressCountry: "JP",
+    addressRegion: "東京都",
+    addressLocality: "港区",
+    streetAddress: "北青山2-7-26-801",
+  },
+  ...(!/TODO|example\.com/i.test(CONTACT_EMAIL) ? { email: CONTACT_EMAIL } : {}),
+};
+export const notFound = {
+  eyebrow: "404",
+  title: "ページが見つかりません",
+  lead: "お探しのページは、移動または削除された可能性があります。",
+  home: "トップページへ",
+};
+export const LOGO = {
+  full: { src: "/logo.png", width: 1182, height: 894 },
+  mark: { src: "/logo-mark.png", width: 282, height: 256 },
+};
+export const brand = { small: "一般社団法人", name: "北海道未来創生協会" };
 export const nav = [
-  { href: "/", label: "トップ" },
   { href: "/about", label: "協会について" },
   { href: "/business", label: "事業紹介" },
   { href: "/contact", label: "お問い合わせ" },
@@ -14,7 +42,7 @@ export const ui = {
   skip: "本文へスキップ",
   menu: "メニュー",
   close: "メニューを閉じる",
-  placeholder: "画像準備中",
+  contactLink: "お問い合わせへ",
   mainItems: "主な内容",
   privacy: "プライバシーポリシー",
   copyright: "© 2026 一般社団法人北海道未来創生協会",
@@ -27,8 +55,8 @@ export const intro = [
   "北海道で暮らす人も、道外から関わる人も、これから新たな一歩を踏み出す人も。それぞれの経験や強みを持ち寄り、北海道の可能性を広げていきます。",
 ];
 export const home = {
-  eyebrow: "CONNECTING HOKKAIDO’S FUTURE",
-  catchcopy: "北海道への想いが集い、新たな可能性が動き出す。",
+  // 改行位置で区切る
+  catchcopy: ["北海道への想いが集い、", "新たな可能性が動き出す。"],
   lead: "高校生・大学生、企業、自治体、教育機関。立場や世代、地域を越えて想いを持ち寄り、北海道の未来をつくる挑戦を、ともに生み出します。",
   resultsNote: "※協会設立前、学生団体Hokkaidonorsとしての実績です",
 };
@@ -36,7 +64,7 @@ export const headings = {
   about: { eyebrow: "ABOUT", title: "協会について" },
   business: { eyebrow: "BUSINESS", title: "事業紹介" },
   results: { eyebrow: "RESULTS", title: "先行実績" },
-  audience: { eyebrow: "JOIN US", title: "北海道の未来を、ともに。" },
+  audience: { eyebrow: "FOR YOU", title: "立場別のご案内" },
   contact: { eyebrow: "CONTACT", title: "お問い合わせ" },
   vision: { eyebrow: "VISION", title: "私たちが目指す未来" },
   overview: { eyebrow: "OVERVIEW", title: "協会概要" },
@@ -149,16 +177,16 @@ export const memberships: { title: string; items: string[]; href: string }[] = [
     href: "/contact?type=company",
   },
 ];
-export const results: { title: string; text: string; image: string | null }[] =
+export const results: { figures: { value: string; unit: string; label: string }[]; text: string; image: string | null }[] =
   [
     // TODO: 実績画像を差し替え
     {
-      title: "学生と企業の交流",
+      figures: [{ value: "20", unit: "名", label: "高校生" }, { value: "8", unit: "社", label: "企業" }],
       text: "高校生20名と企業8社の交流を実施。参加後には、学生団体の設立、企業課題への自主提案、商業SNSの立ち上げなどの行動が見られました。",
       image: null,
     },
     {
-      title: "次の一歩につながる出会い",
+      figures: [{ value: "50", unit: "名", label: "参加学生" }],
       text: "学生50名が参加する企業との採用イベントを実施。学生3名が企業説明会に応募しました。",
       image: null,
     },
@@ -172,19 +200,19 @@ export const audiences: {
   {
     type: "student",
     label: "学生の方へ",
-    text: "学びと出会いを、自分らしい挑戦へ。",
+    text: "講演・交流イベントへの参加や、インターン情報についてのご相談はこちら。",
     href: "/contact?type=student",
   },
   {
     type: "company",
     label: "企業の方へ",
-    text: "若者や地域とつながり、新たな可能性へ。",
+    text: "講演・発信の機会、学生との交流、共同プロジェクトについてのご相談はこちら。",
     href: "/contact?type=company",
   },
   {
     type: "government",
     label: "自治体・教育機関の方へ",
-    text: "地域の未来を、ともに考え、ともにつくる。",
+    text: "学校での講演・キャリア教育や、地域課題をテーマにした連携についてのご相談はこちら。",
     href: "/contact?type=government",
   },
 ];
@@ -197,7 +225,6 @@ export const inquiryTypes = [
 ];
 export const contact = {
   lead: "学生・企業・自治体・教育機関の皆さまからのご相談を受け付けています。",
-  cta: "北海道への想いを、お聞かせください。",
   mailto: "メールでお問い合わせ",
   mailNote: "お問い合わせは、メールにて受け付けています。",
   loading: "読み込み中…",
@@ -245,8 +272,13 @@ export const privacy = {
       text: "個人情報の漏えい、紛失、不正アクセスを防ぐため、適切な安全管理に努めます。",
     },
     {
+      title: "アクセス解析",
+      text: "本サイトでは、利用状況を把握し改善に役立てるため、Vercel Analyticsを利用しています。Cookieは使用せず、個人を特定する情報は収集しません。",
+    },
+    {
       title: "お問い合わせ窓口",
       text: "個人情報の取り扱いに関するお問い合わせは、以下のメールアドレスまでご連絡ください。",
+      showEmail: true,
     },
     {
       title: "改定",

@@ -25,7 +25,7 @@ export default function Business() {
         <section
           key={b.id}
           id={b.id}
-          className={`section scroll-mt-20 ${i % 2 ? "bg-base" : ""}`}
+          className={`section scroll-mt-16 md:scroll-mt-20 ${i % 2 ? "bg-base" : ""}`}
         >
           <Container className="grid gap-8 md:grid-cols-[140px_1fr]">
             <p className="text-5xl font-medium text-primary md:text-6xl">
@@ -54,7 +54,7 @@ export default function Business() {
       <section className="section bg-base">
         <Container>
           <SectionHeading {...headings.membership} />
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 lg:grid-cols-3">
             {memberships.map((m) => (
               <article
                 key={m.title}
