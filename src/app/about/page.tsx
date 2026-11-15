@@ -20,7 +20,7 @@ export default function About() {
               {about.vision}
             </p>
           </div>
-          <div className="mx-auto mt-12 max-w-3xl space-y-6">
+          <div className="mt-12 max-w-[46rem] space-y-6">
             {intro.map((p) => (
               <p key={p}>{p}</p>
             ))}

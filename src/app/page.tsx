@@ -26,11 +26,11 @@ export default function Home() {
     <>
       <section className="hero">
         <Image src="/brand/hokkaido-silhouette.png" alt="" width={1200} height={1125} priority sizes="(min-width: 768px) 650px, 90vw" className="hero-silhouette" />
-        <Container className="hero-content relative z-10 flex flex-col justify-center pt-20 pb-12 md:pt-24 md:pb-64">
+        <Container className="hero-content relative z-10 flex flex-col justify-center pt-20 pb-12">
           <h1 className="hero-title text-[1.375rem] font-bold sm:text-3xl md:text-[3.25rem]">
             {home.catchcopy.map((line) => <span key={line} className="block">{line}</span>)}
           </h1>
-          <p className="mt-7 max-w-xl text-muted">{home.lead}</p>
+          <p className="mt-7 max-w-xl text-muted md:text-[17px]">{home.lead}</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <ButtonLink href="/about">{headings.about.title}</ButtonLink>
             <ButtonLink href="/contact" variant="secondary">{ui.contact}</ButtonLink>
@@ -38,7 +38,7 @@ export default function Home() {
         </Container>
         <BrandArcs className="hero-arcs" />
       </section>
-      <section className="section border-t border-line">
+      <section className="section home-intro border-t border-line">
         <Container className="grid gap-6 md:grid-cols-[1fr_2fr]">
           <SectionHeading {...headings.about} />
           <div className="space-y-5">
@@ -59,7 +59,7 @@ export default function Home() {
               <article key={b.id} className="grid grid-cols-[2rem_1fr] items-baseline gap-x-4 gap-y-5 border-t border-line py-8 last:border-b md:grid-cols-[48px_1fr_1.4fr_auto] lg:grid-cols-[80px_1fr_1.4fr_auto] md:gap-x-6">
                 <p className="text-sm font-medium tracking-widest text-primary">{b.number}</p>
                 <h3 className="text-lg font-bold">{b.title}</h3>
-                <p className="col-span-2 text-sm text-muted md:col-span-1">{b.summary}</p>
+                <p className="col-span-2 text-[15px] text-muted md:text-[16px] md:col-span-1">{b.summary}</p>
                 <Link href={`/business#${b.id}`} aria-label={`${b.title} ${ui.more}`} className="text-link col-span-2 justify-self-start whitespace-nowrap md:col-span-1">{ui.more}</Link>
               </article>
             ))}
@@ -99,7 +99,7 @@ export default function Home() {
                 className={`group flex flex-col border-t-[3px] bg-white p-7 transition-colors hover:bg-base ${a.type === "student" ? "border-accent" : a.type === "company" ? "border-primary" : "border-sub"}`}
               >
                 <h3 className="mb-4 text-lg font-bold">{a.label}</h3>
-                <p className="text-sm text-muted">{a.text}</p>
+                <p className="text-[15px] text-muted md:text-[16px]">{a.text}</p>
                 <span className="text-link mt-auto pt-8">{ui.contactLink}</span>
               </Link>
             ))}

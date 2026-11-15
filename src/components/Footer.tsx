@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LOGO, SITE_NAME, nav, ui, about } from "@/content/site";
+import { LOGO, SITE_NAME, nav, ui, about, brand } from "@/content/site";
 import Container from "./Container";
 export default function Footer() {
   return (
@@ -8,8 +8,12 @@ export default function Footer() {
       <Container>
         <div className="flex flex-col justify-between gap-10 md:flex-row">
           <div>
-            <Link href="/" className="inline-block">
-              <Image {...LOGO.full} alt={SITE_NAME} className="h-20 w-auto md:h-24" />
+            <Link href="/" aria-label={SITE_NAME} className="inline-flex items-center gap-2 whitespace-nowrap">
+              <Image {...LOGO.mark} alt="" className="h-10 w-auto md:h-12" />
+              <span>
+                <span className="block text-[10px] tracking-wider text-primary md:text-xs">{brand.small}</span>
+                <span className="block text-base font-bold leading-tight tracking-wide text-primary md:text-lg">{brand.name}</span>
+              </span>
             </Link>
             <p className="mt-5 text-sm text-muted">{about.overview[3].value}</p>
           </div>

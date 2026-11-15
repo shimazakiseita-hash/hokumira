@@ -6,7 +6,7 @@
   --color-sub: #007DDC;
   --color-base: #f4f6f5;
   --color-ink: #1a2420;
-  --color-muted: #4a5752;
+  --color-muted: #3f4b46;
   --color-line: #dde3e0;
   --font-sans: var(--font-noto);
 }
@@ -14,13 +14,23 @@ body {
   color: var(--color-ink);
   background: white;
   font-family: var(--font-noto), sans-serif;
+  font-size: 16px;
   line-height: 1.9;
+  word-break: auto-phrase;
+  line-break: strict;
 }
 h1,
 h2,
 h3 {
+  text-wrap: balance;
   line-height: 1.55;
   letter-spacing: 0.035em;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  overflow-wrap: anywhere;
 }
 :focus-visible {
   outline: 3px solid var(--color-sub);
@@ -101,12 +111,13 @@ h3 {
 .section {
   padding-block: 80px;
 }
+.home-intro + .section { padding-top: 0; }
 .hero { position: relative; overflow-x: clip; background: white; }
 .hero-title { letter-spacing: .06em; line-height: 1.5; }
-.hero-silhouette { position: absolute; top: 24px; right: -12%; width: min(90vw, 650px); height: auto; opacity: .07; pointer-events: none; }
+.hero-silhouette { position: absolute; top: 24px; right: -12%; width: min(90vw, 650px); height: auto; opacity: .09; pointer-events: none; }
 .hero-arcs { position: relative; width: 120%; margin-left: -10%; height: 140px; pointer-events: none; }
 @media (min-width: 768px) {
-  .hero-content { min-height: 82svh; }
+  .hero-content { min-height: 82svh; padding-top: 48px; padding-bottom: 268px; }
   .hero-arcs { position: absolute; bottom: 0; height: 220px; }
   .hero-silhouette { top: 20px; right: -60px; }
 }
