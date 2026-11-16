@@ -19,7 +19,8 @@ Vercel ではこのディレクトリをプロジェクトルートに指定し�
 
 ## 環境変数
 
-- `NEXT_PUBLIC_SITE_URL`: 本番のサイトURL（予定: https://hokumira.com）。未指定時は Vercel の本番URL、次に localhost を使用します。
+- `NEXT_PUBLIC_SITE_URL`: 本番のサイトURL（予定: https://www.hokkaido-future.com）。未指定時は Vercel の本番URL、次に localhost を使用します。
+  hokumira.vercel.app は上記URLにリダイレクトされます。
 - `NEXT_PUBLIC_FORM_ENDPOINT`: Formspree互換のJSON送信先。未設定時はメールリンクを表示します。ビルド前に設定してください。
 - `GOOGLE_SITE_VERIFICATION=`: Google Search Console の所有権確認コード（未設定時はタグを出力しません）。
 - `VERCEL_ENV=preview`: robots.txt でクロールを禁止します。
