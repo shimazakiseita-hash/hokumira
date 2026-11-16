@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal";
 import type { Metadata } from "next";
 import { seo, headings, about, intro } from "@/content/site";
 import PageHero from "@/components/PageHero";
@@ -15,22 +16,22 @@ export default function About() {
       <section className="section">
         <Container>
           <SectionHeading {...headings.vision} />
-          <div className="border-l-4 border-accent bg-base p-7 md:p-12">
+          <Reveal className="border-l-4 border-accent bg-base p-7 md:p-12">
             <p className="max-w-4xl text-2xl leading-relaxed font-bold text-primary md:text-3xl">
               {about.vision}
             </p>
-          </div>
-          <div className="mt-12 max-w-[46rem] space-y-6">
+          </Reveal>
+          <Reveal className="mt-12 max-w-[46rem] space-y-6">
             {intro.map((p) => (
               <p key={p}>{p}</p>
             ))}
-          </div>
+          </Reveal>
         </Container>
       </section>
       <section className="section bg-base">
         <Container>
           <SectionHeading {...headings.overview} />
-          <dl className="border-t border-line">
+          <Reveal><dl className="border-t border-line">
             {about.overview.map((o) => (
               <div
                 key={o.label}
@@ -40,7 +41,7 @@ export default function About() {
                 <dd>{o.value}</dd>
               </div>
             ))}
-          </dl>
+          </dl></Reveal>
         </Container>
       </section>
       <ContactCta />

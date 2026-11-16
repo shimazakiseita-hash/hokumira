@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal";
 import type { Metadata } from "next";
 import { seo, headings, privacy, CONTACT_EMAIL } from "@/content/site";
 import PageHero from "@/components/PageHero";
@@ -16,7 +17,7 @@ export default function Privacy() {
           <div className="mx-auto max-w-3xl">
             <p className="mb-12 text-sm text-muted">{privacy.date}</p>
             {privacy.sections.map((s) => (
-              <section key={s.title} className="mb-10">
+              <Reveal as="section" key={s.title} className="mb-10">
                 <h2 className="mb-4 text-xl font-bold">{s.title}</h2>
                 <p>{s.text}</p>
                 {"showEmail" in s && (
@@ -27,7 +28,7 @@ export default function Privacy() {
                     {CONTACT_EMAIL}
                   </a>
                 )}
-              </section>
+              </Reveal>
             ))}
           </div>
         </Container>

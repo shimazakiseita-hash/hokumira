@@ -8,6 +8,13 @@ import Container from "./Container";
 import ButtonLink from "./ButtonLink";
 export default function Header() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
   const setOpen = (value: boolean) => setOpenPath(value ? pathname : null);
@@ -39,15 +46,15 @@ export default function Header() {
     };
   }, [open]);
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
-      <Container className="flex h-16 items-center md:h-20 justify-between gap-4">
+    <header className={`site-header sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur ${scrolled ? "is-scrolled" : ""}`}>
+      <Container className="header-inner flex h-16 items-center md:h-20 justify-between gap-4">
         <Link href="/" aria-label={SITE_NAME} onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2 whitespace-nowrap">
           <Image
             {...LOGO.mark}
             alt=""
             priority
             sizes="(min-width: 768px) 53px, 45px"
-            className="h-10 w-auto md:h-12"
+            className="logo-mark h-10 w-auto md:h-12"
           />
           <span>
             <span className="block text-[10px] tracking-wider text-primary md:text-xs">{brand.small}</span>

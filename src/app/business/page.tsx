@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal";
 import type { Metadata } from "next";
 import {
   seo,
@@ -27,15 +28,18 @@ export default function Business() {
           id={b.id}
           className={`section scroll-mt-16 md:scroll-mt-20 ${i % 2 ? "bg-base" : ""}`}
         >
-          <Container className="grid gap-8 md:grid-cols-[140px_1fr]">
-            <p className="text-5xl font-medium text-primary md:text-6xl">
-              {b.number}
-            </p>
+          <Container>
+            <Reveal className="grid gap-8 md:grid-cols-2 md:gap-16">
             <div>
+              <p className="text-5xl font-medium text-primary md:text-6xl">
+              {b.number}
+              </p>
               <StatusBadge status={b.status} />
               <h2 className="mb-6 text-2xl font-bold md:text-3xl">{b.title}</h2>
               <p className="max-w-3xl text-muted">{b.description}</p>
-              <h3 className="mt-9 mb-4 font-bold">{ui.mainItems}</h3>
+            </div>
+            <div className="md:border-l md:border-line md:pl-10">
+              <h3 className="mb-4 font-bold">{ui.mainItems}</h3>
               <ul className="space-y-3">
                 {b.items.map((item) => (
                   <li key={item} className="flex gap-3">
@@ -48,6 +52,7 @@ export default function Business() {
                 ))}
               </ul>
             </div>
+            </Reveal>
           </Container>
         </section>
       ))}
@@ -55,8 +60,8 @@ export default function Business() {
         <Container>
           <SectionHeading {...headings.membership} />
           <div className="grid gap-5 lg:grid-cols-3">
-            {memberships.map((m) => (
-              <article
+            {memberships.map((m, i) => (
+              <Reveal as="article" delay={i * 80}
                 key={m.title}
                 className="flex flex-col border border-line bg-white p-7"
               >
@@ -75,7 +80,7 @@ export default function Business() {
                     {ui.contact}
                   </ButtonLink>
                 </div>
-              </article>
+              </Reveal>
             ))}
           </div>
           <p className="mt-7 text-sm text-muted">{businessCopy.feeNote}</p>

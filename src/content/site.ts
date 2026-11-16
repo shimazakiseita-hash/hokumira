@@ -54,6 +54,8 @@ export const intro = [
   "講演や交流をきっかけに、互いの想いや地域の課題に触れ、学びを深め、具体的な行動や共同プロジェクトへとつなげます。",
   "北海道で暮らす人も、道外から関わる人も、これから新たな一歩を踏み出す人も。それぞれの経験や強みを持ち寄り、北海道の可能性を広げていきます。",
 ];
+export const news = [{ date: "2026-11-09", title: "一般社団法人北海道未来創生協会を設立しました。" }];
+export const marquee = "HOKKAIDO MIRAI SOSEI ASSOCIATION";
 export const home = {
   // 改行位置で区切る
   catchcopy: ["北海道への想いが集い、", "新たな可能性が動き出す。"],
@@ -61,6 +63,7 @@ export const home = {
   resultsNote: "※協会設立前、学生団体Hokkaidonorsとしての実績です",
 };
 export const headings = {
+  news: { eyebrow: "NEWS", title: "お知らせ" },
   about: { eyebrow: "ABOUT", title: "協会について" },
   business: { eyebrow: "BUSINESS", title: "事業紹介" },
   results: { eyebrow: "RESULTS", title: "先行実績" },
