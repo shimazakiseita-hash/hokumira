@@ -21,6 +21,7 @@ Vercel ではこのディレクトリをプロジェクトルートに指定し�
 
 - `NEXT_PUBLIC_SITE_URL`: 本番のサイトURL（予定: https://hokumira.com）。未指定時は Vercel の本番URL、次に localhost を使用します。
 - `NEXT_PUBLIC_FORM_ENDPOINT`: Formspree互換のJSON送信先。未設定時はメールリンクを表示します。ビルド前に設定してください。
+- `GOOGLE_SITE_VERIFICATION=`: Google Search Console の所有権確認コード（未設定時はタグを出力しません）。
 - `VERCEL_ENV=preview`: robots.txt でクロールを禁止します。
 
 ## 更新
@@ -29,12 +30,13 @@ Vercel ではこのディレクトリをプロジェクトルートに指定し�
 ロゴの原本は `assets/logo/` に保管します（公開対象外）。
 `python3 scripts/generate-logo-assets.py` で公開用ロゴ、アイコン、OGP画像を再生成できます（Pillow が必要）。生成サイズを変更した場合は `src/content/site.ts` の `LOGO` の寸法も更新してください。
 
+`python3 scripts/generate-results-photo.py 元画像のパス` で先行実績の集合写真を再生成できます（Pillow が必要）。
+
 ## TODO
 
 - 連絡先メールアドレスを確定し、`CONTACT_EMAIL` を更新。
 - フォーム送信先を設定し、実際の送受信を確認。
 - SVG版があれば差し替え。
-- 実績画像を用意し、`results` の `image` を設定。
 - プライバシーポリシーを協会で確認。
 - 本番ドメイン取得・接続と環境変数の設定。
 - 会員制度の未確定条件を確定後に更新。

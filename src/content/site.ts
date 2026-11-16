@@ -177,6 +177,13 @@ export const memberships: { title: string; items: string[]; href: string }[] = [
     href: "/contact?type=company",
   },
 ];
+export const resultsPhoto = {
+  src: "/images/results-group.jpg",
+  width: 2000,
+  height: 933,
+  alt: "学生団体Hokkaidonorsのメンバーの集合写真",
+};
+
 export const results: { figures: { value: string; unit: string; label: string }[]; text: string; image: string | null }[] =
   [
     // TODO: 実績画像を差し替え

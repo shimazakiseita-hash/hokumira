@@ -46,6 +46,7 @@ export default function Header() {
             {...LOGO.mark}
             alt=""
             priority
+            sizes="(min-width: 768px) 53px, 45px"
             className="h-10 w-auto md:h-12"
           />
           <span>

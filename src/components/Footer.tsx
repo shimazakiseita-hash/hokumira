@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="flex flex-col justify-between gap-10 md:flex-row">
           <div>
             <Link href="/" aria-label={SITE_NAME} className="inline-flex items-center gap-2 whitespace-nowrap">
-              <Image {...LOGO.mark} alt="" className="h-10 w-auto md:h-12" />
+              <Image {...LOGO.mark} alt="" sizes="(min-width: 768px) 53px, 45px" className="h-10 w-auto md:h-12" />
               <span>
                 <span className="block text-[10px] tracking-wider text-primary md:text-xs">{brand.small}</span>
                 <span className="block text-base font-bold leading-tight tracking-wide text-primary md:text-lg">{brand.name}</span>

@@ -8,6 +8,7 @@ import {
   intro,
   businesses,
   results,
+  resultsPhoto,
   audiences,
   ui,
 } from "@/content/site";
@@ -25,7 +26,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <Image src="/brand/hokkaido-silhouette.png" alt="" width={1200} height={1125} priority sizes="(min-width: 768px) 650px, 90vw" className="hero-silhouette" />
+        <Image src="/brand/hokkaido-silhouette.png" alt="" width={1200} height={1125} priority fetchPriority="high" sizes="(min-width: 768px) 650px, 90vw" className="hero-silhouette" />
         <Container className="hero-content relative z-10 flex flex-col justify-center pt-20 pb-12">
           <h1 className="hero-title text-[1.375rem] font-bold sm:text-3xl md:text-[3.25rem]">
             {home.catchcopy.map((line) => <span key={line} className="block">{line}</span>)}
@@ -70,6 +71,12 @@ export default function Home() {
         <Container>
           <SectionHeading {...headings.results} />
           <p className="-mt-3 mb-10 text-sm text-muted">{home.resultsNote}</p>
+          <Image
+            {...resultsPhoto}
+            alt={resultsPhoto.alt}
+            sizes="(min-width: 1280px) 1120px, 100vw"
+            className="mb-10 h-auto w-full rounded-[2px] object-cover"
+          />
           <div className="grid gap-10 md:grid-cols-2">
             {results.map((r) => (
               <article key={r.text} className="bg-white p-7 md:p-10">
