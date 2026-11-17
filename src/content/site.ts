@@ -44,7 +44,6 @@ export const ui = {
   skip: "本文へスキップ",
   menu: "メニュー",
   close: "メニューを閉じる",
-  contactLink: "お問い合わせへ",
   mainItems: "主な内容",
   privacy: "プライバシーポリシー",
   copyright: "© 2026 一般社団法人北海道未来創生協会",
@@ -69,7 +68,6 @@ export const headings = {
   about: { eyebrow: "ABOUT", title: "協会について" },
   business: { eyebrow: "BUSINESS", title: "事業紹介" },
   results: { eyebrow: "RESULTS", title: "先行実績" },
-  audience: { eyebrow: "FOR YOU", title: "立場別のご案内" },
   contact: { eyebrow: "CONTACT", title: "お問い合わせ" },
   vision: { eyebrow: "VISION", title: "私たちが目指す未来" },
   overview: { eyebrow: "OVERVIEW", title: "協会概要" },
@@ -206,31 +204,6 @@ export const results: { figures: { value: string; unit: string; label: string }[
       image: null,
     },
   ];
-export const audiences: {
-  type: "student" | "company" | "government";
-  label: string;
-  text: string;
-  href: string;
-}[] = [
-  {
-    type: "student",
-    label: "学生の方へ",
-    text: "講演・交流イベントへの参加や、インターン情報についてのご相談はこちら。",
-    href: "/contact?type=student",
-  },
-  {
-    type: "company",
-    label: "企業の方へ",
-    text: "講演・発信の機会、学生との交流、共同プロジェクトについてのご相談はこちら。",
-    href: "/contact?type=company",
-  },
-  {
-    type: "government",
-    label: "自治体・教育機関の方へ",
-    text: "学校での講演・キャリア教育や、地域課題をテーマにした連携についてのご相談はこちら。",
-    href: "/contact?type=government",
-  },
-];
 export const inquiryTypes = [
   { value: "student", label: "学生・個人" },
   { value: "company", label: "企業" },
@@ -239,6 +212,10 @@ export const inquiryTypes = [
   { value: "other", label: "その他" },
 ];
 export const contact = {
+  ctaLinks: [
+    { label: "自治体の方はこちら", href: "/contact?type=government" },
+    { label: "教育機関の方はこちら", href: "/contact?type=school" },
+  ],
   lead: "学生・企業・自治体・教育機関の皆さまからのご相談を受け付けています。",
   mailto: "メールでお問い合わせ",
   mailNote: "お問い合わせは、メールにて受け付けています。",

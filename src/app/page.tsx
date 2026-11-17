@@ -13,7 +13,6 @@ import {
   memberships,
   results,
   resultsPhoto,
-  audiences,
   ui,
 } from "@/content/site";
 import Container from "@/components/Container";
@@ -130,23 +129,6 @@ export default function Home() {
         </Container>
       </section>
       <div className="marquee" aria-hidden="true"><div className="marquee-track">{[0, 1, 2, 3].map((i) => <span className="marquee-copy" key={i}>{marquee}<span className="marquee-dot">•</span></span>)}</div></div>
-      <section className="section">
-        <Container>
-          <SectionHeading {...headings.audience} />
-          <div className="grid gap-5 md:grid-cols-3">
-            {audiences.map((a, i) => (
-              <Reveal key={a.type} delay={i * 80} className="h-full"><Link
-                href={a.href}
-                className={`audience-card group flex h-full flex-col border-t-[3px] bg-white p-7 transition-colors hover:bg-base ${a.type === "student" ? "border-accent" : a.type === "company" ? "border-primary" : "border-sub"}`}
-              >
-                <h3 className="mb-4 text-lg font-bold">{a.label}</h3>
-                <p className="text-[15px] text-muted md:text-[16px]">{a.text}</p>
-                <span className="text-link mt-auto pt-8">{ui.contactLink}</span>
-              </Link></Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
       <ContactCta />
     </>
   );

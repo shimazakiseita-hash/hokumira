@@ -58,6 +58,7 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
 }
+.on-dark .text-link { color: white; }
 .text-link:hover, a:hover .text-link { text-decoration-thickness: 2px; }
 .button {
   display: inline-flex;
@@ -159,8 +160,6 @@ textarea {
 .marquee-track { display: flex; width: max-content; }
 .marquee-copy { display: flex; align-items: center; flex-shrink: 0; color: transparent; -webkit-text-stroke: 1px #03602b40; font-size: clamp(56px, 7vw, 96px); font-weight: 700; line-height: 1.3; white-space: nowrap; }
 .marquee-dot { margin-inline: 36px; color: var(--color-accent); -webkit-text-stroke: 0; font-size: 28px; }
-.audience-card { position: relative; }
-.audience-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: currentColor; color: var(--color-primary); transform: scaleY(0); transform-origin: top; }
 .text-link { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; }
 .text-link:hover, a:hover .text-link { background-size: 100% 2px; }
 .button { background-size: 0 100%; background-repeat: no-repeat; }
@@ -200,10 +199,8 @@ textarea {
   .business-row > p:first-child { transition: transform 500ms var(--ease), color 500ms var(--ease); }
   .business-row:hover { background-color: var(--color-base); }
   .business-row:hover > p:first-child { transform: translateX(4px); color: var(--color-accent); }
-  .audience-card, .membership-card { transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
-  .audience-card::before { transition: transform 500ms var(--ease); }
-  .audience-card:hover, .membership-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #1a24200d; }
-  .audience-card:hover::before { transform: scaleY(1); }
+  .membership-card { transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
+  .membership-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #1a24200d; }
   .logo-mark { transition: transform 500ms var(--ease); }
   a:hover > .logo-mark { animation: logo-wiggle 600ms var(--ease); }
   @media (min-width: 768px) {
