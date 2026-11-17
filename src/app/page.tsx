@@ -10,6 +10,7 @@ import {
   headings,
   intro,
   businesses,
+  memberships,
   results,
   resultsPhoto,
   audiences,
@@ -75,6 +76,28 @@ export default function Home() {
                 <Link href={`/business#${b.id}`} aria-label={`${b.title} ${ui.more}`} className="text-link col-span-2 justify-self-start whitespace-nowrap md:col-span-1">{ui.more}</Link>
               </Reveal>
             ))}
+          </div>
+        </Container>
+      </section>
+      <section className="section border-t border-line bg-white">
+        <Container>
+          <SectionHeading {...headings.membership} />
+          <div className="grid gap-5 lg:grid-cols-3">
+            {memberships.map((m, i) => (
+              <Reveal as="article" delay={i * 80} key={m.title}>
+                <div className="membership-card flex h-full flex-col border border-line bg-white p-7 md:p-8">
+                  <span aria-hidden="true" className={`mb-6 h-1 w-10 ${["bg-accent", "bg-primary", "bg-sub"][i]}`} />
+                  <h3 className="mb-5 text-xl font-bold text-primary">{m.title}</h3>
+                  <p className="mb-8 text-[15px] text-muted md:text-[16px]">{m.benefit}</p>
+                  <div className="mt-auto">
+                    <ButtonLink href={m.href} variant="secondary">{ui.contact}</ButtonLink>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-8">
+            <Link href="/business#membership" className="text-link">{ui.membershipMore}</Link>
           </div>
         </Container>
       </section>

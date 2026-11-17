@@ -56,7 +56,7 @@ export default function Business() {
           </Container>
         </section>
       ))}
-      <section className="section bg-base">
+      <section id="membership" className="section scroll-mt-16 bg-base md:scroll-mt-20">
         <Container>
           <SectionHeading {...headings.membership} />
           <div className="grid gap-5 lg:grid-cols-3">
@@ -68,6 +68,7 @@ export default function Business() {
                 <h3 className="mb-6 text-xl font-bold text-primary">
                   {m.title}
                 </h3>
+                <p className="mb-6 text-sm text-muted">{m.benefit}</p>
                 <ul className="mb-8 space-y-4 text-sm">
                   {m.items.map((item) => (
                     <li key={item} className="border-b border-line pb-4">

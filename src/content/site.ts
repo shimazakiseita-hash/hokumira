@@ -32,12 +32,14 @@ export const LOGO = {
 };
 export const brand = { small: "一般社団法人", name: "北海道未来創生協会" };
 export const nav = [
+  { href: "/", label: "TOP" },
   { href: "/about", label: "協会について" },
   { href: "/business", label: "事業紹介" },
   { href: "/contact", label: "お問い合わせ" },
 ];
 export const ui = {
   more: "詳しく見る",
+  membershipMore: "会員制度について詳しく見る",
   contact: "お問い合わせ",
   skip: "本文へスキップ",
   menu: "メニュー",
@@ -151,9 +153,10 @@ export const businessCopy = {
   note: "計画段階の内容は『実施予定』『準備中』と明記しています。",
   feeNote: "会費・開催頻度・各特典の提供条件は、確定後に掲載します。",
 };
-export const memberships: { title: string; items: string[]; href: string }[] = [
+export const memberships: { title: string; benefit: string; items: string[]; href: string }[] = [
   {
     title: "学生会員",
+    benefit: "会員様はイベント参加費無料！経営者や社会人、同世代の仲間と出会い、将来の選択肢が広がります。",
     items: [
       "協会主催イベントへの無料参加",
       "インターン情報の閲覧",
@@ -163,6 +166,7 @@ export const memberships: { title: string; items: string[]; href: string }[] = [
   },
   {
     title: "道内法人会員",
+    benefit: "高校・大学での講演や学生との交流を通じて、自社の認知を広げ、将来の採用につなげられます。道外含む企業・自治体・首都圏大学との連携による事業創出も目指せます。",
     items: [
       "講演、取り組み発信の機会",
       "学生との交流、採用に向けた関係づくり",
@@ -172,6 +176,7 @@ export const memberships: { title: string; items: string[]; href: string }[] = [
   },
   {
     title: "道外法人会員",
+    benefit: "高校・大学での講演を通じて、北海道に関わる自社の取り組みを学生に伝え、認知向上につなげられます。道内企業との連携で、新規事業や販路開拓も目指せます。",
     items: [
       "北海道への関わりをテーマとした講演、発信の機会",
       "道内企業との連携、新たな事業機会の創出",

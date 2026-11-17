@@ -200,9 +200,9 @@ textarea {
   .business-row > p:first-child { transition: transform 500ms var(--ease), color 500ms var(--ease); }
   .business-row:hover { background-color: var(--color-base); }
   .business-row:hover > p:first-child { transform: translateX(4px); color: var(--color-accent); }
-  .audience-card { transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
+  .audience-card, .membership-card { transition: transform 500ms var(--ease), box-shadow 500ms var(--ease); }
   .audience-card::before { transition: transform 500ms var(--ease); }
-  .audience-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #1a24200d; }
+  .audience-card:hover, .membership-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #1a24200d; }
   .audience-card:hover::before { transform: scaleY(1); }
   .logo-mark { transition: transform 500ms var(--ease); }
   a:hover > .logo-mark { animation: logo-wiggle 600ms var(--ease); }

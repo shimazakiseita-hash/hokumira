@@ -61,7 +61,7 @@ export default function Header() {
             <span className="block text-base font-bold leading-tight tracking-wide text-primary md:text-lg">{brand.name}</span>
           </span>
         </Link>
-        <nav aria-label={ui.menu} className="hidden items-center gap-7 md:flex">
+        <nav aria-label={ui.menu} className="hidden shrink-0 items-center gap-4 whitespace-nowrap md:flex lg:gap-7">
           {nav
             .filter((n) => n.href !== "/contact")
             .map((n) => (
