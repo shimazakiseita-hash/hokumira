@@ -21,14 +21,7 @@ export default function Contact() {
               <ul className="space-y-5">
                 {contact.topics.map((topic, i) => (
                   <li key={topic.label} className="flex gap-4">
-                    <span className={`flex size-10 shrink-0 items-center justify-center rounded-full ${i === 0 ? "bg-accent/10 text-accent" : i === 2 ? "bg-sub/10 text-sub" : "bg-primary/10 text-primary"}`}>
-                      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                        {i === 0 ? <><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6M22 9v7" /></> :
-                          i === 1 ? <><path d="M5 21V3h14v18M3 21h18M10 21v-4h4v4M9 7h1m4 0h1M9 11h1m4 0h1" /></> :
-                          i === 2 ? <><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></> :
-                          <path d="M12 5v15M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z" />}
-                      </svg>
-                    </span>
+                    <span aria-hidden="true" className={`w-[3px] shrink-0 self-stretch rounded-full ${i === 0 ? "bg-accent" : i === 2 ? "bg-sub" : "bg-primary"}`} />
                     <div><h3 className="text-sm font-bold text-primary">{topic.label}</h3><p className="mt-1 text-sm text-muted">{topic.text}</p></div>
                   </li>
                 ))}
