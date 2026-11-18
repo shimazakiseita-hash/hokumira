@@ -1,8 +1,7 @@
 import { SITE_URL } from "@/lib/site-url";
 
 export const SITE_NAME = "一般社団法人北海道未来創生協会";
-// TODO: 連絡先メールアドレス確定待ち
-export const CONTACT_EMAIL = "TODO@example.com";
+export const CONTACT_EMAIL = "info.hokumira@gmail.com";
 export const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
