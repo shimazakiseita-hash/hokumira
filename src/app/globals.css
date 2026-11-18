@@ -120,7 +120,7 @@ a {
   .hero-arcs { position: absolute; bottom: 0; height: 220px; }
   .hero-silhouette { top: 20px; right: -60px; }
 }
-input:not([type="checkbox"]),
+input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
   width: 100%;

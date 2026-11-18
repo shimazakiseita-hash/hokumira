@@ -211,10 +211,23 @@ export const inquiryTypes = [
   { value: "other", label: "その他" },
 ];
 export const contact = {
-  ctaLinks: [
-    { label: "自治体の方はこちら", href: "/contact?type=government" },
-    { label: "教育機関の方はこちら", href: "/contact?type=school" },
+  topicsHeading: "こんなご相談をお待ちしています",
+  topics: [
+    { label: "学生・個人", text: "イベントへの参加や、協会の活動へのご関心" },
+    { label: "企業", text: "会員制度、学校での講演や学生との交流について" },
+    { label: "自治体", text: "地域の課題解決に向けた連携のご相談" },
+    { label: "教育機関", text: "講演・キャリア教育プログラムのご相談" },
   ],
+  flowHeading: "お問い合わせの流れ",
+  flow: ["フォームから送信", "担当者よりメールでご連絡", "ご相談・お打ち合わせ"],
+  emailHeading: "メールでのお問い合わせ",
+  backHome: "TOPへ戻る",
+  placeholders: {
+    name: "例：北海道 太郎",
+    organization: "例：〇〇大学／〇〇株式会社",
+    email: "例：info@example.com",
+    message: "ご相談内容をご自由にご記入ください",
+  },
   lead: "学生・企業・自治体・教育機関の皆さまからのご相談を受け付けています。",
   mailto: "メールでお問い合わせ",
   mailNote: "お問い合わせは、メールにて受け付けています。",
@@ -222,13 +235,12 @@ export const contact = {
   labels: {
     type: "お問い合わせ種別",
     name: "お名前",
-    organization: "所属（学校名・企業名・団体名など／任意）",
+    organization: "所属（学校名・企業名・団体名など）",
     email: "メールアドレス",
     message: "お問い合わせ内容",
     consent: "プライバシーポリシーへの同意",
     honeypot: "この欄は入力しないでください",
   },
-  select: "選択してください",
   consentAfter: "に同意する",
   submit: "送信する",
   submitting: "送信中…",

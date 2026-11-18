@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
-import { contact, headings, ui } from "@/content/site";
+import { contact, headings, inquiryTypes, ui } from "@/content/site";
 import BrandArcs from "./BrandArcs";
 import Container from "./Container";
 import ButtonLink from "./ButtonLink";
@@ -15,9 +15,9 @@ export default function ContactCta() {
           </p>
           <h2 className="text-2xl font-bold md:text-[2.25rem]">{headings.contact.title}</h2>
           <p className="mt-4 max-w-2xl text-[15px] md:text-[16px]">{contact.lead}</p>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-            {contact.ctaLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="text-link">{link.label}</Link>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {inquiryTypes.filter((type) => type.value !== "other").map((type) => (
+              <Link key={type.value} href={`/contact?type=${type.value}`} className="inline-flex items-center gap-3 rounded-full border border-white/75 px-4 py-2 text-sm font-medium hover:bg-white hover:text-primary">{type.label}<span aria-hidden="true">↗</span></Link>
             ))}
           </div>
         </Reveal>
