@@ -34,6 +34,7 @@ export const nav = [
   { href: "/", label: "TOP" },
   { href: "/about", label: "協会について" },
   { href: "/business", label: "事業紹介" },
+  { href: "/supporters", label: "協力者" },
   { href: "/contact", label: "お問い合わせ" },
 ];
 export const ui = {
@@ -66,6 +67,7 @@ export const headings = {
   news: { eyebrow: "NEWS", title: "お知らせ" },
   about: { eyebrow: "ABOUT", title: "協会について" },
   business: { eyebrow: "BUSINESS", title: "事業紹介" },
+  supporters: { eyebrow: "SUPPORTERS", title: "協力者の皆さま" },
   results: { eyebrow: "RESULTS", title: "先行実績" },
   contact: { eyebrow: "CONTACT", title: "お問い合わせ" },
   vision: { eyebrow: "VISION", title: "私たちが目指す未来" },
@@ -90,6 +92,17 @@ export const about = {
     },
   ],
 };
+export const supportersCopy = {
+  lead: "北海道未来創生協会の活動にご協力いただいている皆さまをご紹介します。",
+};
+export const supporters = [
+  {
+    name: "百瀬公朗",
+    affiliation: "上智大学 教授",
+    message: "私自身、北海道を訪れる機会も多く、その豊かな地域資源や、地域が持つ大きな可能性を感じています。若い世代が主体となり、地域や企業、人をつなぎながら北海道の未来を切り拓いていくことは、非常に意義のある取り組みだと考えています。北海道未来創生協会の今後の活動とさらなる発展を応援しています。",
+    photo: { src: "/images/supporters/momose.jpg", width: 800, height: 1000, alt: "百瀬公朗さんの写真" },
+  },
+];
 export type Business = {
   id: string;
   number: string;
@@ -300,6 +313,7 @@ export const seo = {
       description:
         "次世代育成・教育支援、交流・キャリア形成支援、地域共創・事業創出支援の3つの事業をご紹介します。",
     },
+    supporters: { title: headings.supporters.title, description: supportersCopy.lead },
     contact: { title: headings.contact.title, description: contact.lead },
     privacy: { title: headings.privacy.title, description: privacy.lead },
   },
