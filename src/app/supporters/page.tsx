@@ -1,3 +1,4 @@
+import ContactCta from "@/components/ContactCta";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Container from "@/components/Container";
@@ -7,6 +8,8 @@ import { headings, seo, supporters, supportersCopy } from "@/content/site";
 
 export const metadata: Metadata = {
   ...seo.pages.supporters,
+  openGraph: { ...seo.openGraphBase, ...seo.pages.supporters, images: [seo.openGraphImage], url: "/supporters" },
+  twitter: { card: "summary_large_image", images: [seo.openGraphImage], ...seo.pages.supporters },
   alternates: { canonical: "/supporters" },
 };
 
@@ -28,15 +31,16 @@ export default function Supporters() {
                 <p className="text-sm text-muted">{supporter.affiliation}</p>
                 <h2 className="mt-2 text-3xl font-bold text-primary md:text-4xl">{supporter.name}</h2>
                 <div aria-hidden="true" className="mt-6 h-1 w-12 bg-accent" />
-                <blockquote className="relative mt-8 pt-9">
-                  <span aria-hidden="true" className="absolute -top-3 left-0 font-serif text-7xl leading-none text-accent">“</span>
-                  <p className="leading-[2.2]">{supporter.message}</p>
+                <blockquote className="relative isolate mt-8 px-3 pt-6">
+                  <span aria-hidden="true" className="absolute -top-3 left-0 -z-10 font-serif text-[80px] leading-none text-accent/30">{supportersCopy.quoteMark}</span>
+                  <p className="leading-[2.2] md:text-[18px]">{supporter.message}</p>
                 </blockquote>
               </div>
             </Reveal>
           ))}
         </Container>
       </section>
+      <ContactCta />
     </>
   );
 }

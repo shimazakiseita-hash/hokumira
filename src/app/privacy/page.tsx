@@ -5,6 +5,8 @@ import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 export const metadata: Metadata = {
   ...seo.pages.privacy,
+  openGraph: { ...seo.openGraphBase, ...seo.pages.privacy, images: [seo.openGraphImage], url: "/privacy" },
+  twitter: { card: "summary_large_image", images: [seo.openGraphImage], ...seo.pages.privacy },
   alternates: { canonical: "/privacy" },
 };
 export default function Privacy() {

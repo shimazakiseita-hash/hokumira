@@ -12,21 +12,21 @@ export default function Footer() {
               <Image {...LOGO.mark} alt="" sizes="(min-width: 768px) 53px, 45px" className="h-10 w-auto md:h-12" />
               <span>
                 <span className="block text-[10px] tracking-wider text-primary md:text-xs">{brand.small}</span>
-                <span className="block text-base font-bold leading-tight tracking-wide text-primary md:text-lg">{brand.name}</span>
+                <span className="block text-[16px] font-bold leading-tight tracking-wide text-primary md:text-lg">{brand.name}</span>
               </span>
             </Link>
             <p className="mt-5 text-sm text-muted">{about.overview[3].value}</p>
           </div>
           <nav
             aria-label={ui.menu}
-            className="flex flex-wrap items-start gap-x-7 gap-y-4 text-sm"
+            className="grid grid-cols-2 gap-x-7 text-sm md:flex md:flex-wrap md:items-start md:gap-y-4"
           >
             {nav.map((n) => (
-              <Link key={n.href} href={n.href} className="text-ink hover:text-primary hover:underline">
+              <Link key={n.href} href={n.href} className="flex min-h-11 items-center text-ink hover:text-primary hover:underline">
                 {n.label}
               </Link>
             ))}
-            <Link href="/privacy" className="text-ink hover:text-primary hover:underline">
+            <Link href="/privacy" className="flex min-h-11 items-center text-ink hover:text-primary hover:underline">
               {ui.privacy}
             </Link>
           </nav>

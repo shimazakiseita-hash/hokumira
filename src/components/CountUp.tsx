@@ -12,6 +12,7 @@ export default function CountUp({ value }: { value: string }) {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || !media.matches) return;
       observer.disconnect();
+      element.closest(".stat-card")?.classList.add("stat-active");
       const start = performance.now();
       const tick = (now: number) => {
         const progress = Math.min((now - start) / 1200, 1);

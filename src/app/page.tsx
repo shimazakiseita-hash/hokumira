@@ -1,12 +1,14 @@
+import EyebrowMark from "@/components/EyebrowMark";
+import MembershipCard from "@/components/MembershipCard";
 import Reveal from "@/components/Reveal";
 import StatCard from "@/components/StatCard";
 import ResultImages from "@/components/ResultImages";
-import HeroMotion from "@/components/HeroMotion";
+import ArcDivider from "@/components/ArcDivider";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  news, marquee, seo,
+  news, marquee, seo, directors, supporters,
   home,
   headings,
   intro,
@@ -23,17 +25,18 @@ import ContactCta from "@/components/ContactCta";
 export const metadata: Metadata = {
   title: { absolute: seo.pages.home.title },
   description: seo.pages.home.description,
+  openGraph: { ...seo.openGraphBase, ...seo.pages.home, images: [seo.openGraphImage], url: "/" },
+  twitter: { card: "summary_large_image", images: [seo.openGraphImage], ...seo.pages.home },
   alternates: { canonical: "/" },
 };
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <HeroMotion />
-        <div className="hero-parallax">
-        <Image src="/brand/hokkaido-silhouette.png" alt="" width={1200} height={1125} priority fetchPriority="high" sizes="(min-width: 768px) 650px, 90vw" className="hero-silhouette" /></div>
-        <Container className="hero-content relative z-10 flex flex-col justify-center pt-20 pb-12">
-          <h1 className="hero-title text-[1.375rem] font-bold sm:text-3xl md:text-[3.25rem]">
+        <Container className="hero-content relative z-10 grid items-center gap-10 lg:grid-cols-[minmax(662px,1.6fr)_1fr] lg:gap-6">
+          <div className="relative isolate">
+            <div aria-hidden="true" className="hero-silhouette -z-10" />
+          <h1 className="hero-title text-[30px] font-bold sm:text-[40px] md:text-[3.25rem]">
             {home.catchcopy.map((line, i) => <span key={line} className="hero-mask block"><span className="hero-line block" style={{ animationDelay: `${i * 120}ms` }}>{line}</span></span>)}
           </h1>
           <p className="hero-lead mt-7 max-w-xl text-muted md:text-[17px]">{home.lead}</p>
@@ -41,13 +44,19 @@ export default function Home() {
             <ButtonLink href="/about">{headings.about.title}</ButtonLink>
             <ButtonLink href="/contact" variant="secondary">{ui.contact}</ButtonLink>
           </div>
+          </div>
+          <div className="hero-visual relative min-w-0">
+            <svg aria-hidden="true" className="absolute h-0 w-0"><defs><clipPath id="hero-curve" clipPathUnits="objectBoundingBox"><path d="M0,.18 C.12,-.04 .78,-.04 .96,.16 C1,.2 1,.25 1,.3 L1,.86 C.94,.98 .48,1 .12,.98 C.02,.97 0,.92 0,.86Z" /></clipPath></defs></svg>
+            <div className="hero-main overflow-hidden"><Image {...activityResults[0].images[0]} alt={activityResults[0].images[0].alt} priority fetchPriority="high" sizes="(min-width: 1152px) 438px, (min-width: 1024px) calc(100vw - 714px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" className="hero-photo h-full w-full object-cover" /></div>
+            <div className="hero-secondary absolute -bottom-8 -left-8 hidden w-[52%] overflow-hidden rounded-lg border-[6px] border-white lg:block"><Image {...activityResults[1].images[0]} alt={activityResults[1].images[0].alt} loading="lazy" sizes="(min-width: 1152px) 228px, 160px" className="aspect-[4/3] w-full object-cover" /></div>
+          </div>
         </Container>
         <BrandArcs className="hero-arcs" />
       </section>
       <section className="news-section border-t border-line">
         <Container className="grid gap-3 md:grid-cols-[1fr_2fr]">
           <SectionHeading {...headings.news} />
-          <Reveal>{news.map((item) => <div key={item.date} className="grid gap-2 border-y border-line py-6 md:grid-cols-[120px_1fr] md:gap-6"><time dateTime={item.date} className="text-sm font-medium text-primary">{item.date.replaceAll("-", ".")}</time><p>{item.title}</p></div>)}</Reveal>
+          <Reveal>{news.map((item) => <div key={item.date} className="grid gap-2 border-y border-line py-6 md:grid-cols-[120px_1fr] md:gap-6"><time dateTime={item.date} className="text-sm font-medium text-primary">{item.date.replaceAll("-", ".")}</time><p>{item.href ? <Link href={item.href} className="hover:text-primary">{item.title}<span aria-hidden="true" className="ml-2">→</span></Link> : item.title}</p></div>)}</Reveal>
         </Container>
       </section>
       <section className="section home-intro border-t border-line">
@@ -57,6 +66,10 @@ export default function Home() {
             {intro.map((p) => (
               <p key={p}>{p}</p>
             ))}
+            <div className="flex items-center gap-5 pt-4">
+              <Image {...directors.representative.photo} alt={directors.representative.photo.alt} sizes="120px" style={{ objectPosition: directors.representative.photo.position }} className="aspect-[4/5] w-[120px] shrink-0 rounded-lg object-cover" />
+              <div><p className="text-sm text-primary">{directors.representative.shortRole}</p><h3 className="font-bold">{directors.representative.name}</h3><p className="mt-2 text-sm font-medium text-primary">{directors.representative.catch}</p><Link href="/about#members" className="text-link mt-3 inline-block">{ui.membersLink}</Link></div>
+            </div>
             <div className="pt-4">
               <Link href="/about" className="text-link">{ui.more}</Link>
             </div>
@@ -78,20 +91,13 @@ export default function Home() {
           </div>
         </Container>
       </section>
-      <section className="section border-t border-line bg-white">
+      <section className="section border-t border-line bg-[#EEF6E3]">
         <Container>
           <SectionHeading {...headings.membership} />
           <div className="grid gap-5 lg:grid-cols-3">
             {memberships.map((m, i) => (
               <Reveal as="article" delay={i * 80} key={m.title}>
-                <div className="membership-card flex h-full flex-col border border-line bg-white p-7 md:p-8">
-                  <span aria-hidden="true" className={`mb-6 h-1 w-10 ${["bg-accent", "bg-primary", "bg-sub"][i]}`} />
-                  <h3 className="mb-5 text-xl font-bold text-primary">{m.title}</h3>
-                  <p className="mb-8 text-[15px] text-muted md:text-[16px]">{m.benefit}</p>
-                  <div className="mt-auto">
-                    <ButtonLink href={m.href} variant="secondary">{ui.contact}</ButtonLink>
-                  </div>
-                </div>
+                <MembershipCard member={m} />
               </Reveal>
             ))}
           </div>
@@ -100,7 +106,7 @@ export default function Home() {
           </div>
         </Container>
       </section>
-      <section className="section bg-base">
+      <section className="section relative bg-base"><ArcDivider />
         <Container>
           <SectionHeading {...headings.results} />
           <div className="grid gap-8 md:grid-cols-2">
@@ -116,6 +122,7 @@ export default function Home() {
           </div>
         </Container>
       </section>
+      <section className="border-y border-line bg-base py-10"><Container><Reveal className="max-w-3xl mx-auto"><p className="eyebrow"><EyebrowMark />{headings.supporters.eyebrow}</p><blockquote className="text-lg font-medium">{supporters[0].excerpt}</blockquote><div className="mt-5 flex items-center gap-4"><Image {...supporters[0].photo} alt={supporters[0].photo.alt} sizes="56px" className="size-14 rounded-full object-cover" /><div><p className="text-sm text-muted">{supporters[0].affiliation}</p><p className="font-bold">{supporters[0].name}</p></div></div><Link href="/supporters" className="text-link mt-5 inline-block">{ui.supportersLink}</Link></Reveal></Container></section>
       <div className="marquee" aria-hidden="true"><div className="marquee-track">{[0, 1, 2, 3].map((i) => <span className="marquee-copy" key={i}>{marquee}<span className="marquee-dot">•</span></span>)}</div></div>
       <ContactCta />
     </>

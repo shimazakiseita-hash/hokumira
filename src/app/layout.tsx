@@ -7,9 +7,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 const noto = Noto_Sans_JP({
-  weight: ["400", "500", "700"],
   subsets: ["latin"],
-  display: "swap",
+  display: "optional",
   variable: "--font-noto",
 });
 export const metadata: Metadata = {

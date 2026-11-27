@@ -8,6 +8,8 @@ import SectionHeading from "@/components/SectionHeading";
 import ContactCta from "@/components/ContactCta";
 export const metadata: Metadata = {
   ...seo.pages.about,
+  openGraph: { ...seo.openGraphBase, ...seo.pages.about, images: [seo.openGraphImage], url: "/about" },
+  twitter: { card: "summary_large_image", images: [seo.openGraphImage], ...seo.pages.about },
   alternates: { canonical: "/about" },
 };
 export default function About() {
@@ -29,20 +31,20 @@ export default function About() {
           </Reveal>
         </Container>
       </section>
-      <section className="section border-t border-line bg-white">
+      <section id="members" className="section scroll-mt-24 border-t border-line bg-white">
         <Container>
           <SectionHeading {...headings.members} />
-          <article className="grid gap-8 lg:grid-cols-[340px_1fr] lg:gap-12">
-            <Reveal><Image src={directors.representative.photo.src} width={directors.representative.photo.width} height={directors.representative.photo.height} alt={directors.representative.photo.alt} sizes="(min-width: 1024px) 340px, (min-width: 768px) 440px, 92vw" style={{ objectPosition: directors.representative.photo.position }} className="aspect-[4/5] w-full max-w-[440px] object-cover" /></Reveal>
+          <article className="grid gap-8 md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr] lg:gap-12">
+            <Reveal><Image src={directors.representative.photo.src} width={directors.representative.photo.width} height={directors.representative.photo.height} alt={directors.representative.photo.alt} sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, 280px" style={{ objectPosition: directors.representative.photo.position }} className="aspect-[4/5] w-full max-w-[280px] rounded-lg object-cover" /></Reveal>
             <div>
               <Reveal><p className="mb-3 text-sm text-primary">{directors.representative.role}</p><h3 className="text-3xl font-bold">{directors.representative.name}</h3><p className="mt-5 text-xl font-bold text-primary">{directors.representative.catch}</p></Reveal>
               <Reveal className="mt-8"><h4 className="mb-5 text-lg font-bold">{directors.messageHeading}</h4><div className="space-y-5">{directors.representative.paragraphs.map((segments, i) => <p key={i} data-representative-paragraph>{segments.map((segment, j) => segment.bold ? <strong key={j}>{segment.text}</strong> : <span key={j}>{segment.text}</span>)}</p>)}</div></Reveal>
-              <Reveal className="mt-8"><h4 className="mb-4 text-lg font-bold">{directors.historyHeading}</h4><ul className="list-disc space-y-3 pl-5 text-sm marker:text-accent">{directors.representative.history.map((item) => <li key={item}>{item}</li>)}</ul><p className="mt-8 border-l-4 border-accent bg-base p-6 font-bold text-primary">{directors.representative.closing}</p></Reveal>
+              <Reveal className="mt-8"><h4 className="mb-4 text-lg font-bold">{directors.historyHeading}</h4><ul className="list-disc space-y-3 pl-5 text-sm marker:text-accent">{directors.representative.history.map((item) => <li key={item}>{item}</li>)}</ul><p className="result-closing mt-8 font-bold text-primary">{directors.representative.closing}</p></Reveal>
             </div>
           </article>
-          <div className="mt-16 grid gap-8 md:grid-cols-2">{directors.others.map((member) => <article key={member.name} className="border border-line">
-            <Reveal variant="fade"><Image src={member.photo.src} width={member.photo.width} height={member.photo.height} alt={member.photo.alt} sizes="(min-width: 1152px) 543px, (min-width: 768px) 46vw, 92vw" style={{ objectPosition: member.photo.position }} className="aspect-[4/5] w-full object-cover" /></Reveal>
-            <Reveal className="p-6 md:p-8"><p className="mb-3 text-sm text-primary">{member.role}</p><h3 className="mb-6 text-2xl font-bold">{member.name}</h3><p data-director-message>{member.message}</p></Reveal>
+          <div className="mt-16 space-y-12">{directors.others.map((member) => <article key={member.name} className="grid gap-8 border-t border-line pt-12 md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr] lg:gap-12">
+            <Reveal variant="fade"><Image src={member.photo.src} width={member.photo.width} height={member.photo.height} alt={member.photo.alt} sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, 280px" style={{ objectPosition: member.photo.position }} className="aspect-[4/5] w-full max-w-[280px] rounded-lg object-cover" /></Reveal>
+            <Reveal><p className="mb-3 text-sm text-primary">{member.role}</p><h3 className="mb-6 text-2xl font-bold">{member.name}</h3><p data-director-message>{member.message}</p></Reveal>
           </article>)}</div>
         </Container>
       </section>

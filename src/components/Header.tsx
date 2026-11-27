@@ -52,13 +52,13 @@ export default function Header() {
           <Image
             {...LOGO.mark}
             alt=""
-            priority
+            loading="eager"
             sizes="(min-width: 768px) 53px, 45px"
             className="logo-mark h-10 w-auto md:h-12"
           />
           <span>
             <span className="block text-[10px] tracking-wider text-primary md:text-xs">{brand.small}</span>
-            <span className="block text-base font-bold leading-tight tracking-wide text-primary md:text-lg">{brand.name}</span>
+            <span className="block text-[16px] font-bold leading-tight tracking-wide text-primary md:text-lg">{brand.name}</span>
           </span>
         </Link>
         <nav aria-label={ui.menu} className="hidden shrink-0 items-center gap-4 whitespace-nowrap md:flex lg:gap-7">

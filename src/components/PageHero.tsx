@@ -14,8 +14,8 @@ export default function PageHero({
 }) {
   return (
     <header className="relative isolate overflow-hidden border-b border-line bg-base py-12 md:py-16">
-      <Image src="/brand/hokkaido-silhouette.png" alt="" width={1200} height={1125} className="page-silhouette" />
-      <BrandArcs className="pointer-events-none absolute -right-20 bottom-0 -z-10 h-20 w-[420px] opacity-90" />
+      <Image src="/brand/hokkaido-silhouette.png" alt="" loading="eager" width={1200} height={1125} sizes="420px" className="page-silhouette" />
+      <BrandArcs className="pointer-events-none absolute right-0 bottom-0 -z-10 h-[60px] w-[60%] opacity-90" />
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} as="h1" />
         {lead && <Reveal delay={120}><p className="max-w-3xl text-muted">{lead}</p></Reveal>}

@@ -7,6 +7,8 @@ import Container from "@/components/Container";
 import ContactForm from "./ContactForm";
 export const metadata: Metadata = {
   ...seo.pages.contact,
+  openGraph: { ...seo.openGraphBase, ...seo.pages.contact, images: [seo.openGraphImage], url: "/contact" },
+  twitter: { card: "summary_large_image", images: [seo.openGraphImage], ...seo.pages.contact },
   alternates: { canonical: "/contact" },
 };
 export default function Contact() {
@@ -44,7 +46,7 @@ export default function Contact() {
               </div>
             </Reveal>
           </div>
-          <Reveal className="order-1 min-w-0 overflow-hidden rounded-xl border border-line bg-white lg:order-2 lg:col-span-7">
+          <Reveal className="order-1 min-w-0 overflow-hidden rounded-lg border border-line bg-white lg:order-2 lg:col-span-7">
             <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-primary via-sub to-accent" />
             <div className="p-6 md:p-10">
               <Suspense fallback={<p role="status">{contact.loading}</p>}>

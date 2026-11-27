@@ -39,6 +39,8 @@ export const nav = [
 ];
 export const ui = {
   more: "詳しく見る",
+  membersLink: "理事紹介を見る",
+  supportersLink: "協力者の皆さまを見る",
   membershipMore: "会員制度について詳しく見る",
   contact: "お問い合わせ",
   skip: "本文へスキップ",
@@ -55,7 +57,11 @@ export const intro = [
   "講演や交流をきっかけに、互いの想いや地域の課題に触れ、学びを深め、具体的な行動や共同プロジェクトへとつなげます。",
   "北海道で暮らす人も、道外から関わる人も、これから新たな一歩を踏み出す人も。それぞれの経験や強みを持ち寄り、北海道の可能性を広げていきます。",
 ];
-export const news = [{ date: "2026-11-09", title: "一般社団法人北海道未来創生協会を設立しました。" }];
+export const news = [
+  { date: "2026-11-21", title: "北海道企業と道産子学生の交流会を開催しました。", href: "/business#result-exchange" },
+  { date: "2026-11-09", title: "一般社団法人北海道未来創生協会を設立しました。", href: null },
+  { date: "2026-08-01", title: "設立メンバーが、富良野市後援の高校生向け探究プログラムを実施しました。", href: "/business#result-furano" },
+];
 export const marquee = "HOKKAIDO MIRAI SOSEI ASSOCIATION";
 export const home = {
   // 改行位置で区切る
@@ -93,6 +99,7 @@ export const about = {
   ],
 };
 export const supportersCopy = {
+  quoteMark: "“",
   lead: "北海道未来創生協会の活動にご協力いただいている皆さまをご紹介します。",
 };
 export const supporters = [
@@ -100,6 +107,7 @@ export const supporters = [
     name: "百瀬公朗",
     affiliation: "上智大学 教授",
     message: "私自身、北海道を訪れる機会も多く、その豊かな地域資源や、地域が持つ大きな可能性を感じています。若い世代が主体となり、地域や企業、人をつなぎながら北海道の未来を切り拓いていくことは、非常に意義のある取り組みだと考えています。北海道未来創生協会の今後の活動とさらなる発展を応援しています。",
+    excerpt: "若い世代が主体となり、地域や企業、人をつなぎながら北海道の未来を切り拓いていくことは、非常に意義のある取り組みだと考えています。",
     photo: { src: "/images/supporters/momose.jpg", width: 800, height: 1000, alt: "百瀬公朗さんの写真" },
   },
 ];
@@ -124,7 +132,7 @@ export const businessCopy = {
   feeNote: "会費・開催頻度・各特典の提供条件は、確定後に掲載します。",
 };
 export const futureDay = {
-  title: "HOKKAIDO FUTURE DAY（仮称）", sub: "北海道で開催する会員限定交流会｜開催構想", badge: "開催構想", flowHeading: "1日の流れ",
+  title: "HOKKAIDO FUTURE DAY（仮称）", sub: "北海道で開催する会員限定交流会｜開催構想", badge: "開催構想", statBadge: "想定", flowHeading: "1日の流れ",
   stats: [{ value: "2か月に1回", label: "北海道での開催頻度（想定）" }, { value: "30名以上", label: "意欲のある高校生・大学生の参加を想定" }],
   flow: [
     { time: "昼", title: "選抜会員による講演", body: "選抜された会員のみが登壇し、事業や挑戦の経験を共有します。" },
@@ -132,9 +140,9 @@ export const futureDay = {
     { time: "夜", title: "会員交流", body: "学生・企業・事業家が交流し、今後の連携や企画の接点をつくります。" },
   ],
 };
-export const memberships: { title: string; benefit: string; items: string[]; href: string }[] = [
+export const memberships: { title: string; benefit: string; items: string[]; href: string; cta: string; color: string }[] = [
   {
-    title: "学生会員",
+    title: "学生会員", cta: "学生会員について相談する", color: "accent",
     benefit: "会員様はイベント参加費無料！経営者や社会人、同世代の仲間と出会い、将来の選択肢が広がります。",
     items: [
       "協会主催イベントに無料で参加",
@@ -145,7 +153,7 @@ export const memberships: { title: string; benefit: string; items: string[]; hre
     href: "/contact?type=student",
   },
   {
-    title: "道内法人会員",
+    title: "道内法人会員", cta: "法人会員について相談する", color: "primary",
     benefit: "高校・大学での講演や学生との交流を通じて、自社の認知を広げ、将来の採用につなげられます。道外含む企業・自治体・首都圏大学との連携による事業創出も目指せます。",
     items: [
       "首都圏の意欲ある北海道出身学生との接点",
@@ -156,7 +164,7 @@ export const memberships: { title: string; benefit: string; items: string[]; hre
     href: "/contact?type=company",
   },
   {
-    title: "道外法人会員",
+    title: "道外法人会員", cta: "法人会員について相談する", color: "sub",
     benefit: "高校・大学での講演を通じて、北海道に関わる自社の取り組みを学生に伝え、認知向上につなげられます。道内企業との連携で、新規事業や販路開拓も目指せます。",
     items: [
       "道内の大学・高校での講演機会",
@@ -168,7 +176,7 @@ export const memberships: { title: string; benefit: string; items: string[]; hre
   },
 ];
 export const educationMembership = {
-  title: "高校・大学などの教育機関", items: ["探究学習・キャリア教育への講師派遣", "上京した生徒・学生への生活支援"], href: "/contact?type=school",
+  title: "高校・大学などの教育機関", cta: "講師派遣・連携を相談する", color: "education", items: ["探究学習・キャリア教育への講師派遣", "上京した生徒・学生への生活支援"], href: "/contact?type=school",
 };
 export const activityResults = [
   {
@@ -192,7 +200,7 @@ export const activityResults = [
 export const directors = {
   messageHeading: "協会設立に込めた思い", historyHeading: "これまでの取り組み（一部）",
   representative: {
-    name: "椎原 心音", role: "代表理事／上智大学／北海道出身", catch: "首都圏で得た経験を、北海道の次の挑戦へ",
+    name: "椎原 心音", shortRole: "代表理事", role: "代表理事／上智大学／北海道出身", catch: "首都圏で得た経験を、北海道の次の挑戦へ",
     photo: { src: "/images/members/shiihara.jpg", width: 973, height: 1459, alt: "代表理事の椎原心音", position: "50% 32%" },
     paragraphs: [
       [{ text: "大学進学を機に上京しましたが、東京で暮らすようになってからも、心にはずっと北海道があります。上京するとき、北海道を離れた自分に、ふるさととどんな関わり方ができるのかを考えるようになりました。", bold: false }],
@@ -295,6 +303,8 @@ export const privacy = {
   ],
 };
 export const seo = {
+  openGraphImage: "/opengraph-image.png",
+  openGraphBase: { type: "website" as const, locale: "ja_JP", siteName: SITE_NAME },
   description:
     "北海道への想いが集い、新たな可能性が動き出す。高校生・大学生、企業、自治体、教育機関とともに北海道の未来をつくる、一般社団法人北海道未来創生協会の公式サイトです。",
   pages: {
@@ -303,7 +313,7 @@ export const seo = {
     business: {
       title: headings.business.title,
       description:
-        "道内の高校・大学での教育支援と、首都圏の北海道出身学生との交流、活動実績をご紹介します。",
+        "富良野市での探究学習支援の実績や、道内の高校・大学への講師派遣、首都圏の北海道出身学生との交流をご紹介します。",
     },
     supporters: { title: headings.supporters.title, description: supportersCopy.lead },
     contact: { title: headings.contact.title, description: contact.lead },
