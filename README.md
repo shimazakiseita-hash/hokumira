@@ -31,7 +31,6 @@ Vercel ではこのディレクトリをプロジェクトルートに指定し�
 ロゴの原本は `assets/logo/` に保管します（公開対象外）。
 `python3 scripts/generate-logo-assets.py` で公開用ロゴ、アイコン、OGP画像を再生成できます（Pillow が必要）。生成サイズを変更した場合は `src/content/site.ts` の `LOGO` の寸法も更新してください。
 
-`python3 scripts/generate-results-photo.py 元画像のパス` で先行実績の集合写真を再生成できます（Pillow が必要）。
 
 ## TODO
 

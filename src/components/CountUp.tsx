@@ -6,6 +6,7 @@ export default function CountUp({ value }: { value: string }) {
     const element = ref.current;
     const media = window.matchMedia("(prefers-reduced-motion: no-preference)");
     if (!element || !media.matches || !window.IntersectionObserver) return;
+    const decimals = value.split(".")[1]?.length ?? 0;
     let frame = 0;
     const finish = () => { observer.disconnect(); cancelAnimationFrame(frame); element.textContent = value; };
     const observer = new IntersectionObserver(([entry]) => {
@@ -14,7 +15,7 @@ export default function CountUp({ value }: { value: string }) {
       const start = performance.now();
       const tick = (now: number) => {
         const progress = Math.min((now - start) / 1200, 1);
-        element.textContent = String(Math.round(Number(value) * (1 - (1 - progress) ** 3)));
+        element.textContent = (Number(value) * (1 - (1 - progress) ** 3)).toFixed(decimals);
         if (progress < 1) frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);

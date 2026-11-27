@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
-import CountUp from "@/components/CountUp";
+import StatCard from "@/components/StatCard";
+import ResultImages from "@/components/ResultImages";
 import HeroMotion from "@/components/HeroMotion";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,8 +12,7 @@ import {
   intro,
   businesses,
   memberships,
-  results,
-  resultsPhoto,
+  activityResults,
   ui,
 } from "@/content/site";
 import Container from "@/components/Container";
@@ -72,7 +72,7 @@ export default function Home() {
                 <p className="text-sm font-medium tracking-widest text-primary">{b.number}</p>
                 <h3 className="text-lg font-bold">{b.title}</h3>
                 <p className="col-span-2 text-[15px] text-muted md:text-[16px] md:col-span-1">{b.summary}</p>
-                <Link href={`/business#${b.id}`} aria-label={`${b.title} ${ui.more}`} className="text-link col-span-2 justify-self-start whitespace-nowrap md:col-span-1">{ui.more}</Link>
+                <Link href="/business" aria-label={`${b.title} ${ui.more}`} className="text-link col-span-2 justify-self-start whitespace-nowrap md:col-span-1">{ui.more}</Link>
               </Reveal>
             ))}
           </div>
@@ -103,28 +103,16 @@ export default function Home() {
       <section className="section bg-base">
         <Container>
           <SectionHeading {...headings.results} />
-          <p className="-mt-3 mb-10 text-sm text-muted">{home.resultsNote}</p>
-          <div className="mb-10 overflow-hidden"><Reveal variant="zoom"><Image
-            {...resultsPhoto}
-            alt={resultsPhoto.alt}
-            sizes="(min-width: 1280px) 1120px, 100vw"
-            className="h-auto w-full rounded-[2px] object-cover"
-          /></Reveal></div>
-          <div className="grid gap-10 md:grid-cols-2">
-            {results.map((r, i) => (
-              <Reveal as="article" delay={i * 80} key={r.text} className="bg-white p-7 md:p-10">
-                {r.image && <Image src={r.image} alt="" width={640} height={480} className="mb-6 aspect-[4/3] object-cover" />}
-                <dl className={`mb-8 grid gap-4 ${r.figures.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
-                  {r.figures.map((figure) => (
-                    <div key={figure.label} className="flex flex-col">
-                      <dt className="order-2 mt-2 text-xs text-muted">{figure.label}</dt>
-                      <dd className="text-primary"><span className="text-5xl font-bold md:text-6xl"><CountUp value={figure.value} /></span><span className="ml-2 text-lg">{figure.unit}</span></dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="text-muted">{r.text}</p>
-              </Reveal>
-            ))}
+          <div className="grid gap-8 md:grid-cols-2">
+            {activityResults.map((result) => <Reveal as="article" key={result.id} className="flex flex-col border border-line bg-white">
+              <ResultImages images={result.images} compact />
+              <div className="flex flex-1 flex-col p-6 md:p-8">
+                <h3 className="text-xl font-bold">{result.title}</h3>
+                <p className="mt-3 mb-6 text-sm text-muted">{result.meta}</p>
+                <StatCard {...result.stats[0]} />
+                <div className="mt-auto pt-7"><Link href={`/business#${result.id}`} className="text-link">{ui.more}</Link></div>
+              </div>
+            </Reveal>)}
           </div>
         </Container>
       </section>

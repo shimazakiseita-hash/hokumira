@@ -61,16 +61,16 @@ export const home = {
   // 改行位置で区切る
   catchcopy: ["北海道への想いが集い、", "新たな可能性が動き出す。"],
   lead: "高校生・大学生、企業、自治体、教育機関。立場や世代、地域を越えて想いを持ち寄り、北海道の未来をつくる挑戦を、ともに生み出します。",
-  resultsNote: "※協会設立前、学生団体Hokkaidonorsとしての実績です",
 };
 export const headings = {
   news: { eyebrow: "NEWS", title: "お知らせ" },
   about: { eyebrow: "ABOUT", title: "協会について" },
   business: { eyebrow: "BUSINESS", title: "事業紹介" },
   supporters: { eyebrow: "SUPPORTERS", title: "協力者の皆さま" },
-  results: { eyebrow: "RESULTS", title: "先行実績" },
+  results: { eyebrow: "RESULTS", title: "活動実績" },
   contact: { eyebrow: "CONTACT", title: "お問い合わせ" },
   vision: { eyebrow: "VISION", title: "私たちが目指す未来" },
+  members: { eyebrow: "MEMBERS", title: "理事紹介" },
   overview: { eyebrow: "OVERVIEW", title: "協会概要" },
   membership: { eyebrow: "MEMBERSHIP", title: "会員制度" },
   privacy: { eyebrow: "PRIVACY POLICY", title: "プライバシーポリシー" },
@@ -103,74 +103,44 @@ export const supporters = [
     photo: { src: "/images/supporters/momose.jpg", width: 800, height: 1000, alt: "百瀬公朗さんの写真" },
   },
 ];
-export type Business = {
-  id: string;
-  number: string;
-  title: string;
-  summary: string;
-  description: string;
-  items: string[];
-  status: "" | "準備中" | "実施予定";
-};
-export const businesses: Business[] = [
+export const businesses = [
   {
-    id: "education",
-    number: "01",
-    title: "次世代育成・教育支援事業",
-    summary:
-      "高校・大学での講演や対話を通じて、若者が多様な生き方や地域との関わり方に出会う機会をつくります。",
-    description:
-      "高校・大学での講演や対話を通じて、若者が多様な生き方や地域との関わり方に出会う機会をつくります。北海道や地域に関わる経営者・起業家などを招き、学びを自らの挑戦につなげます。",
-    items: [
-      "高校・大学での講演、キャリア教育",
-      "探究学習、アントレプレナーシップ教育",
-      "地域で活躍するロールモデルとの対話",
-    ],
-    status: "",
+    id: "education", number: "01", title: "道内の高校・大学での教育支援",
+    summary: "探究学習の講師派遣や、キャリア・起業をテーマとした講演・実践プログラムを提供します。",
+    leads: ["探究学習の講師派遣や、キャリア・起業をテーマとした講演・実践プログラムを提供します。"],
+    items: ["初年度は3件の実施が目標", "富良野市で高校生向けに先行実施。札幌市内の高校や大学との連携に向けて現在調整中。"],
   },
   {
-    id: "career",
-    number: "02",
-    title: "交流・キャリア形成支援事業",
-    summary:
-      "学生・企業・自治体などが出会い、互いの想いや取り組みを知る場をつくります。",
-    description:
-      "学生・企業・自治体などが出会い、互いの想いや取り組みを知る場をつくります。講演会や交流イベント、インターン情報の提供を通じて、継続的な関係や次の行動につなげます。",
-    items: [
-      "講演会、交流イベントの企画・運営",
-      "学生と企業の対話機会の創出",
-      "インターン情報の提供、企業理解の促進",
-    ],
-    status: "",
-  },
-  {
-    id: "creation",
-    number: "03",
-    title: "地域共創・事業創出支援事業",
-    summary:
-      "企業や自治体が持つ地域課題と、学生をはじめとする多様な人材の視点・強みをつなぎます。",
-    description:
-      "企業や自治体が持つ地域課題と、学生をはじめとする多様な人材の視点・強みをつなぎます。課題への提案から実践まで、ともに取り組むプロジェクトの創出を目指します。",
-    items: [
-      "企業・自治体の課題をテーマにした共同プロジェクト",
-      "道内外の企業や人材の連携機会づくり",
-      "北海道に継続して関わるネットワークの形成",
-    ],
-    status: "",
+    id: "exchange", number: "02", title: "首都圏の北海道出身学生との交流",
+    summary: "北海道での事業や地域活動に意欲のある学生と、北海道の企業・事業家が出会う機会をつくります。",
+    leads: ["北海道での事業や地域活動に意欲のある学生と、北海道の企業・事業家が出会う機会をつくります。", "企業との対話を、インターンや共同企画のきっかけにつなげます。"],
+    items: [],
   },
 ];
 export const businessCopy = {
-  note: "計画段階の内容は『実施予定』『準備中』と明記しています。",
+  result: "実績",
+  membership: { eyebrow: "MEMBERSHIP", title: "会員・教育機関の皆さまへ" },
+  membershipSub: "参加や連携を通じて得られる機会",
   feeNote: "会費・開催頻度・各特典の提供条件は、確定後に掲載します。",
+};
+export const futureDay = {
+  title: "HOKKAIDO FUTURE DAY（仮称）", sub: "北海道で開催する会員限定交流会｜開催構想", badge: "開催構想", flowHeading: "1日の流れ",
+  stats: [{ value: "2か月に1回", label: "北海道での開催頻度（想定）" }, { value: "30名以上", label: "意欲のある高校生・大学生の参加を想定" }],
+  flow: [
+    { time: "昼", title: "選抜会員による講演", body: "選抜された会員のみが登壇し、事業や挑戦の経験を共有します。" },
+    { time: "夕方", title: "テーマ別の対話", body: "学生・企業・事業家が、地域課題や関心を持ち寄ります。" },
+    { time: "夜", title: "会員交流", body: "学生・企業・事業家が交流し、今後の連携や企画の接点をつくります。" },
+  ],
 };
 export const memberships: { title: string; benefit: string; items: string[]; href: string }[] = [
   {
     title: "学生会員",
     benefit: "会員様はイベント参加費無料！経営者や社会人、同世代の仲間と出会い、将来の選択肢が広がります。",
     items: [
-      "協会主催イベントへの無料参加",
-      "インターン情報の閲覧",
-      "企業や地域と関わる機会の提供",
+      "協会主催イベントに無料で参加",
+      "企業のインターン情報に触れる機会",
+      "会員が提供するサービスの優先利用",
+      "活動への協賛金を得る機会",
     ],
     href: "/contact?type=student",
   },
@@ -178,9 +148,10 @@ export const memberships: { title: string; benefit: string; items: string[]; hre
     title: "道内法人会員",
     benefit: "高校・大学での講演や学生との交流を通じて、自社の認知を広げ、将来の採用につなげられます。道外含む企業・自治体・首都圏大学との連携による事業創出も目指せます。",
     items: [
-      "講演、取り組み発信の機会",
-      "学生との交流、採用に向けた関係づくり",
-      "他企業や自治体との連携機会",
+      "首都圏の意欲ある北海道出身学生との接点",
+      "道内の大学・高校での講演機会",
+      "道内と道外双方からの採用支援",
+      "学生向けの割引・優待を通じた、自社サービスの利用者拡大",
     ],
     href: "/contact?type=company",
   },
@@ -188,34 +159,55 @@ export const memberships: { title: string; benefit: string; items: string[]; hre
     title: "道外法人会員",
     benefit: "高校・大学での講演を通じて、北海道に関わる自社の取り組みを学生に伝え、認知向上につなげられます。道内企業との連携で、新規事業や販路開拓も目指せます。",
     items: [
-      "北海道への関わりをテーマとした講演、発信の機会",
-      "道内企業との連携、新たな事業機会の創出",
-      "学生との交流、採用に向けた関係づくり",
+      "道内の大学・高校での講演機会",
+      "道内企業との連携や北海道での事業機会の創出支援",
+      "北海道に関わる自社の取り組みの認知拡大",
+      "学生向けの割引・優待を通じた、自社サービスの利用者拡大",
     ],
     href: "/contact?type=company",
   },
 ];
-export const resultsPhoto = {
-  src: "/images/results-group.jpg",
-  width: 2000,
-  height: 933,
-  alt: "学生団体Hokkaidonorsのメンバーの集合写真",
+export const educationMembership = {
+  title: "高校・大学などの教育機関", items: ["探究学習・キャリア教育への講師派遣", "上京した生徒・学生への生活支援"], href: "/contact?type=school",
 };
-
-export const results: { figures: { value: string; unit: string; label: string }[]; text: string; image: string | null }[] =
-  [
-    // TODO: 実績画像を差し替え
-    {
-      figures: [{ value: "20", unit: "名", label: "高校生" }, { value: "8", unit: "社", label: "企業" }],
-      text: "高校生20名と企業8社の交流を実施。参加後には、学生団体の設立、企業課題への自主提案、商業SNSの立ち上げなどの行動が見られました。",
-      image: null,
-    },
-    {
-      figures: [{ value: "50", unit: "名", label: "参加学生" }],
-      text: "学生50名が参加する企業との採用イベントを実施。学生3名が企業説明会に応募しました。",
-      image: null,
-    },
-  ];
+export const activityResults = [
+  {
+    id: "result-furano", title: "富良野の高校生への探究支援", meta: "2026年8月1日・2日｜富良野市後援",
+    images: [{ src: "/images/results/furano.jpg", width: 1324, height: 746, alt: "富良野での探究プログラムに参加した高校生と大学生の集合写真" }],
+    facts: ["参加：24名（高校生17名・大学生等7名）", "内容：地域課題を題材に事業プランを考案・発表"],
+    caption: "アンケート結果（19件）",
+    stats: [{ value: "8.9", unit: "/ 10", label: "平均満足度" }, { value: "94.7", unit: "%", label: "満足度8点以上（18件）" }, { value: "12", unit: "/ 19件", label: "再参加希望（条件付き7件）" }],
+    subheading: "参加をきっかけに、事業化へ動き出した高校生",
+    body: "プログラム後、自分たちで事業を始めようと動き出した高校生が生まれました。北海道の地域資源に新たな可能性を見いだす若者や、首都圏への販路拡大に取り組む地域事業者との出会いにもつながりました。",
+    closing: "学びを、若者自身の挑戦と地域事業者との接点につなげました。",
+    note: "※協会設立前に、設立メンバーが実施した取り組みです。",
+  },
+  {
+    id: "result-exchange", title: "北海道企業と道産子学生の交流", meta: "2026年11月21日｜北海道未来創生協会 企画",
+    images: [{ src: "/images/results/exchange-1.jpg", width: 933, height: 700, alt: "北海道企業と道産子学生の交流会の集合写真" }],
+    facts: [], caption: "", stats: [{ value: "5", unit: "名", label: "インターンシップへの参加を希望した学生" }], subheading: "",
+    body: "北海道の企業の担当者から経営理念を伺い、協会が企画したワークを通じて、北海道出身の学生24名が企業や事業への理解を深めました。", closing: "", note: "",
+  },
+];
+export const directors = {
+  messageHeading: "協会設立に込めた思い", historyHeading: "これまでの取り組み（一部）",
+  representative: {
+    name: "椎原 心音", role: "代表理事／上智大学／北海道出身", catch: "首都圏で得た経験を、北海道の次の挑戦へ",
+    photo: { src: "/images/members/shiihara.jpg", width: 973, height: 1459, alt: "代表理事の椎原心音", position: "50% 32%" },
+    paragraphs: [
+      [{ text: "大学進学を機に上京しましたが、東京で暮らすようになってからも、心にはずっと北海道があります。上京するとき、北海道を離れた自分に、ふるさととどんな関わり方ができるのかを考えるようになりました。", bold: false }],
+      [{ text: "東京で出会う人や、ここで得る経験を北海道につなげることができれば、離れて暮らしながらでも、ふるさとのためにできることはある。その思いから、首都圏からの地方創生に取り組んできました。", bold: false }],
+      [{ text: "北海道を思う若者と、地域で挑戦を続ける方々が出会うことで、一緒にできることが生まれると実感しました。同時に、そこで生まれたつながりを次の取り組みへと育てていくには、活動を続けられる土台が必要だと感じました。", bold: false }],
+      [{ text: "そうして設立したのが、北海道未来創生協会です。北海道を離れた若者も、道内で暮らす若者も、自分の暮らす場所から北海道の未来に関われるように。そして、若者と地域の企業や自治体、教育機関との出会いが、次の挑戦につながるように。私自身が上京したときに探していた、", bold: false }, { text: "離れていても、北海道のために行動し続けられる仕組み", bold: true }, { text: "を、次の世代も使える形に育てていきたいと思っています。", bold: false }],
+    ],
+    history: ["全道各地の自治体と連携した地域課題解決プロジェクト", "東京・錦糸町マルイでの、北海道ふるさと納税返礼品の期間限定販売", "富良野市後援、高校生対象アントレプレナーシップ教育", "ANAあきんど等との連携、北海道の地域資源をテーマにしたワークショップ・商品開発"],
+    closing: "首都圏の大学や学生が持つ知見・人材・ネットワークを北海道に還元し、道内の皆さまと一緒に、地域の挑戦を支え続ける仕組みをつくります。",
+  },
+  others: [
+    { name: "芳賀 翔大", role: "理事／立教大学／北海道出身", photo: { src: "/images/members/haga.jpg", width: 815, height: 1162, alt: "理事の芳賀翔大", position: "47% 37%" }, message: "北海道富良野市出身で、大学進学を機に上京しました。東京で起業し会社を経営する中で培った事業づくりや組織運営の経験を生かし、北海道未来創生協会の活動を広げ継続していくための基盤づくりに貢献したいと考えています。首都圏で得た学びやご縁を北海道につなぎ、協会の成長を支えながら、育ててくれた地元への恩返しを一つずつ形にしていきたいと思います。" },
+    { name: "山城 叶愛", role: "理事／立教大学／北海道出身", photo: { src: "/images/members/yamashiro.jpg", width: 655, height: 1008, alt: "理事の山城叶愛", position: "24% 40%" }, message: "北海道を離れ、東京で暮らすようになり、地元の自然や食、人の温かさに改めて気づきました。その気づきから「北海道に恩返しがしたい」と思い、現在は北海道タレントとして自分らしい発信を通じて、まだ広く知られていない北海道の魅力を届けています。北海道未来創生協会では、私自身の活動を生かしながら、地元を想う人が、暮らす場所にかかわらず自分にできる形で北海道に関われる機会を増やしていきたいと思います。" },
+  ],
+};
 export const inquiryTypes = [
   { value: "student", label: "学生・個人" },
   { value: "company", label: "企業" },
@@ -311,7 +303,7 @@ export const seo = {
     business: {
       title: headings.business.title,
       description:
-        "次世代育成・教育支援、交流・キャリア形成支援、地域共創・事業創出支援の3つの事業をご紹介します。",
+        "道内の高校・大学での教育支援と、首都圏の北海道出身学生との交流、活動実績をご紹介します。",
     },
     supporters: { title: headings.supporters.title, description: supportersCopy.lead },
     contact: { title: headings.contact.title, description: contact.lead },
