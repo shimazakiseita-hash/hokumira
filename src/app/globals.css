@@ -114,13 +114,8 @@ a {
 @media (min-width: 768px) { .home-intro + .section { padding-top: 0; } }
 .hero { position: relative; overflow-x: clip; background: white; }
 .hero-title { letter-spacing: .06em; line-height: 1.5; }
-.hero-silhouette { position: absolute; top: 24px; right: -12%; width: min(90vw, 650px); height: auto; opacity: .09; pointer-events: none; }
+.hero-silhouette { position: absolute; top: 24px; right: -12%; width: min(90vw, 650px); height: calc(100% + 60px); fill: var(--color-primary); opacity: .11; pointer-events: none; }
 .hero-arcs { position: relative; width: 120%; margin-left: -10%; height: 140px; pointer-events: none; }
-@media (min-width: 768px) {
-  .hero-content { min-height: 82svh; padding-top: 48px; padding-bottom: 268px; }
-  .hero-arcs { position: absolute; bottom: 0; height: 220px; }
-  .hero-silhouette { top: 20px; right: -60px; }
-}
 input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
@@ -155,7 +150,6 @@ textarea {
 .home-intro, .home-intro ~ section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 .news-section { padding-block: 40px; }
 .news-section .reveal { margin-bottom: 0; }
-.hero-parallax { position: absolute; inset: 0; pointer-events: none; }
 .hero-mask { overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
 .page-silhouette { position: absolute; z-index: -1; right: -70px; top: -70px; width: 420px; height: auto; opacity: .06; pointer-events: none; }
 .marquee { overflow: clip; padding-block: 24px; }
@@ -211,7 +205,6 @@ textarea {
   @keyframes header-compact { from { transform: translateY(8px); } to { transform: translateY(0); } }
   @keyframes hero-enter { from { transform: translateY(12px); } to { transform: translateY(0); } }
   @keyframes rise-enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes map-enter { from { opacity: 0; transform: translate(24px,12px); } to { opacity: .09; transform: translate(0); } }
   @keyframes arc-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes arc-breathe { to { transform: translateY(-3px) scaleY(1.02); } }
   @keyframes cta-drift { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
@@ -254,9 +247,7 @@ article.border, .stat-card { border-radius: 8px; }
 
 .eyebrow { display: flex; align-items: center; gap: 8px; }
 .eyebrow-mark { width: 16px; height: 16px; flex: none; }
-.hero-content { padding-top: 64px; padding-bottom: 24px; }
-.hero-silhouette { top: -30px; right: 0; width: 100%; }
-.hero-main { aspect-ratio: 16 / 10; border-radius: 8px; }
+.hero-content { padding-top: 64px; padding-bottom: 64px; }
 .hero-arcs { height: 80px; }
 .page-silhouette { opacity: .09; }
 .arc-divider { position: absolute; inset: 0 0 auto; height: 48px; width: 100%; pointer-events: none; }
@@ -278,17 +269,16 @@ article.border, .stat-card { border-radius: 8px; }
 .day-panel::before { content: ""; position: absolute; top: 0; bottom: 0; left: 16px; width: 2px; background: currentColor; opacity: .3; }
 .day-panel::after { content: ""; position: absolute; left: 12px; top: 46px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
 @media (min-width: 768px) {
-  .hero-content { min-height: auto; padding-top: 64px; padding-bottom: 40px; }
+  .hero-content { padding-top: 64px; }
   .hero-arcs { position: relative; height: 100px; }
   .day-panel { padding: 48px 24px 28px; }
   .day-panel::before { inset: 24px 0 auto; width: 100%; height: 2px; }
   .day-panel::after { top: 20px; left: 24px; }
 }
 @media (min-width: 1024px) {
-  .hero-content { padding-top: 80px; padding-bottom: 28px; }
+  .hero-content { padding-top: 80px; padding-bottom: 112px; }
+  .hero-silhouette { top: 20px; right: -60px; }
   .hero-title { white-space: nowrap; }
-  .hero-visual { margin-left: -20px; }
-  .hero-main { aspect-ratio: 16 / 10; clip-path: url(#hero-curve); border-radius: 0; }
   .hero-arcs { height: 112px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -300,6 +290,5 @@ article.border, .stat-card { border-radius: 8px; }
   .result-frame:hover img { transform: scale(1.03); }
 }
 
-.hero-silhouette { height: calc(100% + 60px); background: var(--color-primary); mask: url("/brand/hokkaido-silhouette.png") center / contain no-repeat; }
 .stat-ring { position: absolute; top: 20px; right: 16px; width: 32px; height: 32px; margin: 0; }
 .stat-card:has(.stat-ring) dd { padding-right: 28px; }

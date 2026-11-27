@@ -33,9 +33,10 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <Container className="hero-content relative z-10 grid items-center gap-10 lg:grid-cols-[minmax(662px,1.6fr)_1fr] lg:gap-6">
-          <div className="relative isolate">
-            <div aria-hidden="true" className="hero-silhouette -z-10" />
+        <Container className="hero-content relative isolate">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 1200 1125" className="hero-silhouette -z-10">
+            <path d="M1104,322L1099,323L1098,328L1085,342L1077,358L1060,373L1048,380L1004,430L994,437L949,436L914,428L902,419L897,407L892,404L888,393L890,386L887,383L880,386L877,399L868,410L859,406L863,392L871,386L862,380L835,379L825,389L792,387L787,382L785,384L783,382L781,373L774,365L778,362L793,363L750,347L719,328L708,310L698,307L688,296L676,290L648,263L635,254L629,243L620,237L582,194L574,179L565,172L548,136L489,64L452,31L446,18L437,11L431,0L420,6L417,20L406,27L381,32L376,19L370,30L373,48L366,65L360,72L358,87L360,97L387,153L393,171L400,208L402,243L393,296L374,336L377,404L371,432L360,449L348,459L324,468L319,473L311,491L312,500L317,511L316,516L321,527L315,545L331,575L329,599L322,613L311,627L297,640L281,650L249,641L244,635L247,626L241,626L226,633L203,635L196,627L181,620L169,606L140,586L133,598L118,599L111,619L113,631L134,652L142,664L150,683L149,689L121,716L115,730L108,737L105,752L98,754L90,743L84,739L79,744L73,757L64,761L55,773L44,776L29,776L21,780L14,792L16,836L13,848L0,872L3,892L6,897L23,908L31,923L50,931L59,940L67,957L75,966L73,974L76,985L75,993L70,998L72,1001L71,1012L62,1016L60,1027L49,1045L47,1060L42,1072L43,1082L53,1112L63,1120L74,1119L87,1124L90,1114L97,1104L130,1090L133,1082L131,1057L135,1048L149,1043L163,1034L168,1027L172,1012L178,1007L185,1008L190,1012L191,1018L184,1026L186,1030L199,1023L209,1023L243,1039L252,1036L267,1021L283,1016L265,996L243,989L226,967L213,957L199,934L189,926L152,932L134,912L105,893L101,874L106,851L121,822L138,805L145,802L159,804L181,802L190,806L224,845L229,861L241,868L240,872L231,871L232,875L239,879L248,873L262,853L277,842L285,840L329,806L353,796L370,792L389,792L405,796L426,807L440,823L452,831L475,835L499,862L532,886L552,893L593,918L633,932L663,953L673,964L675,970L688,980L692,965L698,959L706,928L704,893L708,874L754,795L766,780L792,758L823,724L845,708L873,694L899,687L908,687L915,699L936,706L944,702L957,701L986,708L992,705L984,697L984,689L995,675L1004,676L1005,686L1013,692L1034,692L1041,688L1038,676L1052,678L1058,670L1068,668L1067,665L1061,665L1059,660L1060,656L1066,651L1085,648L1095,640L1116,640L1126,637L1132,641L1140,642L1139,639L1146,629L1149,617L1162,602L1171,603L1176,598L1186,596L1192,589L1197,589L1199,586L1186,581L1181,584L1166,585L1160,593L1153,595L1135,613L1140,622L1138,625L1129,619L1112,618L1100,613L1097,609L1099,606L1087,600L1089,593L1095,594L1107,605L1113,604L1104,597L1097,587L1088,553L1081,539L1079,526L1059,501L1050,481L1050,474L1059,453L1057,446L1061,434L1069,419L1088,395L1091,377L1109,348L1110,336Z" />
+          </svg>
           <h1 className="hero-title text-[30px] font-bold sm:text-[40px] md:text-[3.25rem]">
             {home.catchcopy.map((line, i) => <span key={line} className="hero-mask block"><span className="hero-line block" style={{ animationDelay: `${i * 120}ms` }}>{line}</span></span>)}
           </h1>
@@ -43,12 +44,6 @@ export default function Home() {
           <div className="hero-buttons mt-10 flex flex-wrap gap-4">
             <ButtonLink href="/about">{headings.about.title}</ButtonLink>
             <ButtonLink href="/contact" variant="secondary">{ui.contact}</ButtonLink>
-          </div>
-          </div>
-          <div className="hero-visual relative min-w-0">
-            <svg aria-hidden="true" className="absolute h-0 w-0"><defs><clipPath id="hero-curve" clipPathUnits="objectBoundingBox"><path d="M0,.18 C.12,-.04 .78,-.04 .96,.16 C1,.2 1,.25 1,.3 L1,.86 C.94,.98 .48,1 .12,.98 C.02,.97 0,.92 0,.86Z" /></clipPath></defs></svg>
-            <div className="hero-main overflow-hidden"><Image {...activityResults[0].images[0]} alt={activityResults[0].images[0].alt} priority fetchPriority="high" sizes="(min-width: 1152px) 438px, (min-width: 1024px) calc(100vw - 714px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" className="hero-photo h-full w-full object-cover" /></div>
-            <div className="hero-secondary absolute -bottom-8 -left-8 hidden w-[52%] overflow-hidden rounded-lg border-[6px] border-white lg:block"><Image {...activityResults[1].images[0]} alt={activityResults[1].images[0].alt} loading="lazy" sizes="(min-width: 1152px) 228px, 160px" className="aspect-[4/3] w-full object-cover" /></div>
           </div>
         </Container>
         <BrandArcs className="hero-arcs" />
