@@ -132,7 +132,7 @@ export const businessCopy = {
   feeNote: "会費・開催頻度・各特典の提供条件は、確定後に掲載します。",
 };
 export const futureDay = {
-  title: "HOKKAIDO FUTURE DAY（仮称）", sub: "北海道で開催する会員限定交流会｜開催構想", badge: "開催構想", statBadge: "想定", flowHeading: "1日の流れ",
+  title: "HOKKAIDO FUTURE DAY", sub: "北海道で開催する会員限定交流会｜開催構想", badge: "開催構想", statBadge: "想定", flowHeading: "1日の流れ",
   stats: [{ value: "2か月に1回", label: "北海道での開催頻度（想定）" }, { value: "30名以上", label: "意欲のある高校生・大学生の参加を想定" }],
   flow: [
     { time: "昼", title: "選抜会員による講演", body: "選抜された会員のみが登壇し、事業や挑戦の経験を共有します。" },
