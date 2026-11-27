@@ -193,7 +193,7 @@ export const activityResults = [
   {
     id: "result-exchange", title: "北海道企業と道産子学生の交流", meta: "2026年11月21日｜北海道未来創生協会 企画",
     images: [{ src: "/images/results/exchange-1.jpg", width: 933, height: 700, alt: "北海道企業と道産子学生の交流会の集合写真" }],
-    facts: [], caption: "", stats: [{ value: "5", unit: "名", label: "インターンシップへの参加を希望した学生" }], subheading: "",
+    facts: [], caption: "", stats: [], subheading: "",
     body: "北海道の企業の担当者から経営理念を伺い、協会が企画したワークを通じて、北海道出身の学生24名が企業や事業への理解を深めました。", closing: "", note: "",
   },
 ];

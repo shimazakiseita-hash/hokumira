@@ -26,7 +26,7 @@ export default function Business() {
             <div className="grid items-start gap-8 lg:grid-cols-[5fr_7fr]"><Reveal variant="fade"><ResultImages images={result.images} /></Reveal><div className="min-w-0"><Reveal><p className="eyebrow">{businessCopy.result}</p><h3 className="text-xl font-bold md:text-2xl">{result.title}</h3><p className="mt-3 mb-8 text-sm text-muted">{result.meta}</p></Reveal>
             {result.facts.length > 0 && <Reveal className="mt-6 space-y-2">{result.facts.map((fact) => <p key={fact}>{fact}</p>)}</Reveal>}
             {result.caption && <p className="mt-8 mb-4 text-sm font-bold">{result.caption}</p>}
-            <div className={`mt-6 grid gap-4 ${result.stats.length > 1 ? "grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))]" : ""}`}>{result.stats.map((stat) => <Reveal key={stat.label}><StatCard {...stat} /></Reveal>)}</div>
+            {result.stats.length > 0 && <div className={`mt-6 grid gap-4 ${result.stats.length > 1 ? "grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))]" : ""}`}>{result.stats.map((stat) => <Reveal key={stat.label}><StatCard {...stat} /></Reveal>)}</div>}
             <Reveal className="mt-8">{result.subheading && <h4 className="mb-4 text-lg font-bold text-primary">{result.subheading}</h4>}<p>{result.body}</p>{result.closing && <p className="result-closing mt-6 font-bold text-primary">{result.closing}</p>}{result.note && <p className="mt-5 text-xs text-muted">{result.note}</p>}</Reveal>
           </div></div></article>
         </Container>

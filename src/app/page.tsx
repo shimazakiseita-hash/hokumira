@@ -110,7 +110,7 @@ export default function Home() {
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <h3 className="text-xl font-bold">{result.title}</h3>
                 <p className="mt-3 mb-6 text-sm text-muted">{result.meta}</p>
-                <StatCard {...result.stats[0]} />
+                {result.stats[0] ? <StatCard {...result.stats[0]} /> : <p className="text-sm text-muted">{result.body}</p>}
                 <div className="mt-auto pt-7"><Link href={`/business#${result.id}`} className="text-link">{ui.more}</Link></div>
               </div>
             </Reveal>)}
