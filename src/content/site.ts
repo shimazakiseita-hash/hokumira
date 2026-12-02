@@ -39,6 +39,7 @@ export const nav = [
 ];
 export const ui = {
   more: "詳しく見る",
+  advisorLink: "顧問紹介を見る",
   membersLink: "理事紹介を見る",
   supportersLink: "協力者の皆さまを見る",
   membershipMore: "会員制度について詳しく見る",
@@ -76,6 +77,7 @@ export const headings = {
   results: { eyebrow: "RESULTS", title: "活動実績" },
   contact: { eyebrow: "CONTACT", title: "お問い合わせ" },
   vision: { eyebrow: "VISION", title: "私たちが目指す未来" },
+  advisor: { eyebrow: "ADVISOR", title: "顧問" },
   members: { eyebrow: "MEMBERS", title: "理事紹介" },
   overview: { eyebrow: "OVERVIEW", title: "協会概要" },
   membership: { eyebrow: "MEMBERSHIP", title: "会員制度" },
@@ -89,6 +91,7 @@ export const about = {
     { label: "名称", value: SITE_NAME },
     { label: "代表理事", value: "椎原心音" },
     { label: "理事", value: "芳賀翔大、山城叶愛" },
+    { label: "顧問", value: "戸田裕昭" },
     { label: "所在地", value: "〒107-0061 東京都港区北青山2-7-26-801" },
     { label: "設立日", value: "2026年11月9日" },
     {
@@ -195,6 +198,22 @@ export const activityResults = [
     images: [{ src: "/images/results/exchange-1.jpg", width: 933, height: 700, alt: "北海道企業と道産子学生の交流会の集合写真" }],
     facts: [], caption: "", stats: [], subheading: "",
     body: "北海道の企業の担当者から経営理念を伺い、協会が企画したワークを通じて、北海道出身の学生24名が企業や事業への理解を深めました。", closing: "", note: "",
+  },
+];
+export const advisors = [
+  {
+    name: "戸田 裕昭",
+    roles: [
+      "株式会社WE 代表取締役",
+      "開志専門職大学　准教授",
+      "総務省地域力創造アドバイザー",
+      "一般財団法人地域活性化センターフェロー",
+    ],
+    message: [
+      "住んでいた地域を進学や就職などで出ていってしまうことは一定避けられません。しかし、だからと言ってもう地元の人じゃ無いかと言ったらそうではありません。ここにいるメンバーは北海道を離れても北海道を愛し、行動をしています。思うだけは誰でもできる中でこのように行動をすることは素晴らしいと思います。",
+      "この取り組みが全国の地域の皆さんにとっても参考事例になるよう仲間として応援しています。",
+    ],
+    photo: { src: "/images/advisors/toda.jpg", width: 960, height: 1200, alt: "顧問の戸田裕昭", position: "50% 50%" },
   },
 ];
 export const directors = {

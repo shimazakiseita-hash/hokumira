@@ -15,7 +15,7 @@ export default function Footer() {
                 <span className="block text-[16px] font-bold leading-tight tracking-wide text-primary md:text-lg">{brand.name}</span>
               </span>
             </Link>
-            <p className="mt-5 text-sm text-muted">{about.overview[3].value}</p>
+            <p className="mt-5 text-sm text-muted">{about.overview.find((o) => o.label === "所在地")?.value}</p>
           </div>
           <nav
             aria-label={ui.menu}

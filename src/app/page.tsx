@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  news, marquee, seo, directors, supporters,
+  news, marquee, seo, directors, advisors, supporters,
   home,
   headings,
   intro,
@@ -61,7 +61,13 @@ export default function Home() {
             {intro.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <div className="flex items-center gap-5 pt-4">
+            {advisors.map((advisor) => (
+              <div key={advisor.name} className="flex items-center gap-5 border-t border-line pt-6">
+                <Image src={advisor.photo.src} width={advisor.photo.width} height={advisor.photo.height} alt={advisor.photo.alt} sizes="120px" style={{ objectPosition: advisor.photo.position }} className="aspect-[4/5] w-[120px] shrink-0 rounded-lg object-cover" />
+                <div className="min-w-0"><p className="text-sm text-primary">{headings.advisor.title}</p><h3 className="font-bold">{advisor.name}</h3><ul className="mt-2 space-y-1 text-sm text-muted">{advisor.roles.slice(0, 2).map((role) => <li key={role}>{role}</li>)}</ul><Link href="/about#advisor" className="text-link mt-3 inline-block">{ui.advisorLink}</Link></div>
+              </div>
+            ))}
+            <div className="flex items-center gap-5 border-t border-line pt-6">
               <Image {...directors.representative.photo} alt={directors.representative.photo.alt} sizes="120px" style={{ objectPosition: directors.representative.photo.position }} className="aspect-[4/5] w-[120px] shrink-0 rounded-lg object-cover" />
               <div><p className="text-sm text-primary">{directors.representative.shortRole}</p><h3 className="font-bold">{directors.representative.name}</h3><p className="mt-2 text-sm font-medium text-primary">{directors.representative.catch}</p><Link href="/about#members" className="text-link mt-3 inline-block">{ui.membersLink}</Link></div>
             </div>

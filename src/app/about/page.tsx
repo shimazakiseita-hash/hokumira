@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import type { Metadata } from "next";
-import { seo, headings, about, intro, directors } from "@/content/site";
+import { seo, headings, about, intro, directors, advisors, supportersCopy } from "@/content/site";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
@@ -29,6 +29,30 @@ export default function About() {
               <p key={p}>{p}</p>
             ))}
           </Reveal>
+        </Container>
+      </section>
+      <section id="advisor" className="section scroll-mt-24 border-t border-line bg-[#EEF6E3]">
+        <Container>
+          <SectionHeading {...headings.advisor} />
+          <div className="space-y-10">
+            {advisors.map((advisor) => (
+              <article key={advisor.name} className="grid gap-8 rounded-lg border border-line bg-white p-5 md:p-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-12">
+                <Reveal variant="fade">
+                  <Image src={advisor.photo.src} width={advisor.photo.width} height={advisor.photo.height} alt={advisor.photo.alt} sizes="(min-width: 1024px) 340px, 320px" style={{ objectPosition: advisor.photo.position }} className="mx-auto aspect-[4/5] w-full max-w-[320px] rounded-lg object-cover lg:max-w-none" />
+                </Reveal>
+                <div className="min-w-0">
+                  <Reveal>
+                    <h3 className="text-3xl! font-bold text-primary md:text-4xl!">{advisor.name}</h3>
+                    <ul className="mt-5 space-y-2 text-sm text-muted">{advisor.roles.map((role) => <li key={role}>{role}</li>)}</ul>
+                  </Reveal>
+                  <Reveal className="mt-6">
+                    <span aria-hidden="true" className="block h-12 font-serif text-7xl leading-none text-accent">{supportersCopy.quoteMark}</span>
+                    <blockquote className="space-y-5 leading-loose">{advisor.message.map((paragraph) => <p key={paragraph} data-advisor-message>{paragraph}</p>)}</blockquote>
+                  </Reveal>
+                </div>
+              </article>
+            ))}
+          </div>
         </Container>
       </section>
       <section id="members" className="section scroll-mt-24 border-t border-line bg-white">
