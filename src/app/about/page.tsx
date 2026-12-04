@@ -42,20 +42,20 @@ export default function About() {
               <Reveal className="mt-8"><h4 className="mb-4 text-lg font-bold">{directors.historyHeading}</h4><ul className="list-disc space-y-3 pl-5 text-sm marker:text-accent">{directors.representative.history.map((item) => <li key={item}>{item}</li>)}</ul><p className="result-closing mt-8 font-bold text-primary">{directors.representative.closing}</p></Reveal>
             </div>
           </article>
-          <div id="advisor" className="mt-16 scroll-mt-24 space-y-6 border-t border-line pt-12">
-            <p className="text-sm font-bold text-primary">{headings.advisor.title}</p>
+          <div id="advisor" className="mt-16 scroll-mt-24 rounded-lg bg-[color-mix(in_srgb,var(--color-sub)_6%,white)] p-6 md:p-10">
             {advisors.map((advisor) => (
               <article key={advisor.name} className="grid gap-8 md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr] lg:gap-12">
                 <Reveal variant="fade">
-                  <Image src={advisor.photo.src} width={advisor.photo.width} height={advisor.photo.height} alt={advisor.photo.alt} sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, 280px" style={{ objectPosition: advisor.photo.position }} className="aspect-[4/5] w-full max-w-[280px] rounded-lg object-cover" />
+                  <Image src={advisor.photo.src} width={advisor.photo.width} height={advisor.photo.height} alt={advisor.photo.alt} sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, 280px" style={{ objectPosition: advisor.photo.position, outline: "2px solid var(--color-sub)", outlineOffset: "2px" }} className="aspect-[4/5] w-full max-w-[280px] rounded-lg object-cover" />
                 </Reveal>
                 <div className="min-w-0">
                   <Reveal>
+                    <p className="mb-3 flex items-center gap-3 text-[color-mix(in_srgb,var(--color-sub)_70%,black)]"><span className="rounded-full bg-[color-mix(in_srgb,var(--color-sub)_12%,white)] px-3 py-1 text-sm font-bold">{headings.advisor.title}</span><span className="text-xs tracking-[0.16em]">{headings.advisor.eyebrow}</span></p>
                     <h3 className="text-3xl font-bold">{advisor.name}</h3>
                     <ul className="mt-5 space-y-2 text-sm text-muted">{advisor.roles.map((role) => <li key={role}>{role}</li>)}</ul>
                   </Reveal>
                   <Reveal className="mt-6">
-                    <span aria-hidden="true" className="block h-12 font-serif text-7xl leading-none text-accent">{supportersCopy.quoteMark}</span>
+                    <span aria-hidden="true" className="block h-12 font-serif text-7xl leading-none text-sub">{supportersCopy.quoteMark}</span>
                     <blockquote className="space-y-5 leading-loose">{advisor.message.map((paragraph) => <p key={paragraph} data-advisor-message>{paragraph}</p>)}</blockquote>
                   </Reveal>
                 </div>
