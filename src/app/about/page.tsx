@@ -31,30 +31,6 @@ export default function About() {
           </Reveal>
         </Container>
       </section>
-      <section id="advisor" className="section scroll-mt-24 border-t border-line bg-[#EEF6E3]">
-        <Container>
-          <SectionHeading {...headings.advisor} />
-          <div className="space-y-10">
-            {advisors.map((advisor) => (
-              <article key={advisor.name} className="grid gap-8 rounded-lg border border-line bg-white p-5 md:p-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-12">
-                <Reveal variant="fade">
-                  <Image src={advisor.photo.src} width={advisor.photo.width} height={advisor.photo.height} alt={advisor.photo.alt} sizes="(min-width: 1024px) 340px, 320px" style={{ objectPosition: advisor.photo.position }} className="mx-auto aspect-[4/5] w-full max-w-[320px] rounded-lg object-cover lg:max-w-none" />
-                </Reveal>
-                <div className="min-w-0">
-                  <Reveal>
-                    <h3 className="text-3xl! font-bold text-primary md:text-4xl!">{advisor.name}</h3>
-                    <ul className="mt-5 space-y-2 text-sm text-muted">{advisor.roles.map((role) => <li key={role}>{role}</li>)}</ul>
-                  </Reveal>
-                  <Reveal className="mt-6">
-                    <span aria-hidden="true" className="block h-12 font-serif text-7xl leading-none text-accent">{supportersCopy.quoteMark}</span>
-                    <blockquote className="space-y-5 leading-loose">{advisor.message.map((paragraph) => <p key={paragraph} data-advisor-message>{paragraph}</p>)}</blockquote>
-                  </Reveal>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
       <section id="members" className="section scroll-mt-24 border-t border-line bg-white">
         <Container>
           <SectionHeading {...headings.members} />
@@ -66,6 +42,26 @@ export default function About() {
               <Reveal className="mt-8"><h4 className="mb-4 text-lg font-bold">{directors.historyHeading}</h4><ul className="list-disc space-y-3 pl-5 text-sm marker:text-accent">{directors.representative.history.map((item) => <li key={item}>{item}</li>)}</ul><p className="result-closing mt-8 font-bold text-primary">{directors.representative.closing}</p></Reveal>
             </div>
           </article>
+          <div id="advisor" className="mt-16 scroll-mt-24 space-y-6 border-t border-line pt-12">
+            <p className="text-sm font-bold text-primary">{headings.advisor.title}</p>
+            {advisors.map((advisor) => (
+              <article key={advisor.name} className="grid gap-8 md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr] lg:gap-12">
+                <Reveal variant="fade">
+                  <Image src={advisor.photo.src} width={advisor.photo.width} height={advisor.photo.height} alt={advisor.photo.alt} sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, 280px" style={{ objectPosition: advisor.photo.position }} className="aspect-[4/5] w-full max-w-[280px] rounded-lg object-cover" />
+                </Reveal>
+                <div className="min-w-0">
+                  <Reveal>
+                    <h3 className="text-3xl font-bold">{advisor.name}</h3>
+                    <ul className="mt-5 space-y-2 text-sm text-muted">{advisor.roles.map((role) => <li key={role}>{role}</li>)}</ul>
+                  </Reveal>
+                  <Reveal className="mt-6">
+                    <span aria-hidden="true" className="block h-12 font-serif text-7xl leading-none text-accent">{supportersCopy.quoteMark}</span>
+                    <blockquote className="space-y-5 leading-loose">{advisor.message.map((paragraph) => <p key={paragraph} data-advisor-message>{paragraph}</p>)}</blockquote>
+                  </Reveal>
+                </div>
+              </article>
+            ))}
+          </div>
           <div className="mt-16 space-y-12">{directors.others.map((member) => <article key={member.name} className="grid gap-8 border-t border-line pt-12 md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr] lg:gap-12">
             <Reveal variant="fade"><Image src={member.photo.src} width={member.photo.width} height={member.photo.height} alt={member.photo.alt} sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, 280px" style={{ objectPosition: member.photo.position }} className="aspect-[4/5] w-full max-w-[280px] rounded-lg object-cover" /></Reveal>
             <Reveal><p className="mb-3 text-sm text-primary">{member.role}</p><h3 className="mb-6 text-2xl font-bold">{member.name}</h3><p data-director-message>{member.message}</p></Reveal>

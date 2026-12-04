@@ -78,7 +78,7 @@ export const headings = {
   contact: { eyebrow: "CONTACT", title: "お問い合わせ" },
   vision: { eyebrow: "VISION", title: "私たちが目指す未来" },
   advisor: { eyebrow: "ADVISOR", title: "顧問" },
-  members: { eyebrow: "MEMBERS", title: "理事紹介" },
+  members: { eyebrow: "MEMBERS", title: "理事・顧問紹介" },
   overview: { eyebrow: "OVERVIEW", title: "協会概要" },
   membership: { eyebrow: "MEMBERSHIP", title: "会員制度" },
   privacy: { eyebrow: "PRIVACY POLICY", title: "プライバシーポリシー" },
@@ -90,8 +90,8 @@ export const about = {
   overview: [
     { label: "名称", value: SITE_NAME },
     { label: "代表理事", value: "椎原心音" },
-    { label: "理事", value: "芳賀翔大、山城叶愛" },
     { label: "顧問", value: "戸田裕昭" },
+    { label: "理事", value: "芳賀翔大、山城叶愛" },
     { label: "所在地", value: "〒107-0061 東京都港区北青山2-7-26-801" },
     { label: "設立日", value: "2026年11月9日" },
     {
