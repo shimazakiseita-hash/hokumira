@@ -85,8 +85,6 @@ export const headings = {
   privacy: { eyebrow: "PRIVACY POLICY", title: "プライバシーポリシー" },
 };
 export const partners = {
-  pause: "動きを止める",
-  play: "再生する",
   logos: [
     { kind: "municipality", name: "標茶町", src: "/images/partners/shibecha.jpg", width: 816, height: 484 },
     { kind: "municipality", name: "しべ推し（標茶町）", src: "/images/partners/shibeoshi.jpg", width: 816, height: 765 },

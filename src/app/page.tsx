@@ -128,7 +128,7 @@ export default function Home() {
       <section className="section border-t border-line">
         <Container>
           <SectionHeading {...headings.partners} />
-          <PartnerMarquee logos={partners.logos} pause={partners.pause} play={partners.play} />
+          <PartnerMarquee logos={partners.logos} />
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-line pt-6 text-sm text-muted md:mt-8">
             <p className="font-bold text-primary">【{partners.venue.label}】</p>
             <Image src={partners.venue.src} width={partners.venue.width} height={partners.venue.height} alt={partners.venue.name} sizes="40px" className="h-9 w-auto md:h-10" />
