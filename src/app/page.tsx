@@ -2,6 +2,7 @@ import EyebrowMark from "@/components/EyebrowMark";
 import MembershipCard from "@/components/MembershipCard";
 import Reveal from "@/components/Reveal";
 import StatCard from "@/components/StatCard";
+import PartnerMarquee from "@/components/PartnerMarquee";
 import ResultImages from "@/components/ResultImages";
 import ArcDivider from "@/components/ArcDivider";
 import type { Metadata } from "next";
@@ -52,7 +53,7 @@ export default function Home() {
       <section className="news-section border-t border-line">
         <Container className="grid gap-3 md:grid-cols-[1fr_2fr]">
           <SectionHeading {...headings.news} />
-          <Reveal>{news.map((item) => <div key={item.date} className="grid gap-2 border-y border-line py-6 md:grid-cols-[120px_1fr] md:gap-6"><time dateTime={item.date} className="text-sm font-medium text-primary">{item.date.replaceAll("-", ".")}</time><p>{item.href ? <Link href={item.href} className="hover:text-primary">{item.title}<span aria-hidden="true" className="ml-2">→</span></Link> : item.title}</p></div>)}</Reveal>
+          <Reveal>{news.map((item) => <div key={item.date} className="grid gap-2 border-y border-line py-6 md:grid-cols-[120px_1fr] md:gap-6"><time dateTime={item.date} className="text-sm font-medium text-primary">{item.date.replaceAll("-", ".")}</time><p>{item.href ? <Link href={item.href} className="hover:text-primary">{item.title}<span aria-hidden="true" className="news-arrow ml-2 inline-block">→</span></Link> : item.title}</p></div>)}</Reveal>
         </Container>
       </section>
       <section className="section home-intro border-t border-line">
@@ -112,7 +113,7 @@ export default function Home() {
         <Container>
           <SectionHeading {...headings.results} />
           <div className="grid gap-8 md:grid-cols-2">
-            {activityResults.map((result) => <Reveal as="article" key={result.id} className="flex flex-col border border-line bg-white">
+            {activityResults.map((result) => <Reveal as="article" key={result.id} className="result-card flex flex-col border border-line bg-white">
               <ResultImages images={result.images} compact />
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <h3 className="text-xl font-bold">{result.title}</h3>
@@ -127,11 +128,11 @@ export default function Home() {
       <section className="section border-t border-line">
         <Container>
           <SectionHeading {...headings.partners} />
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-4">
-            {partners.logos.map((logo, i) => <Reveal key={logo.name} delay={i * 40} className="flex h-28 md:h-32 items-center justify-center rounded-lg border border-line bg-white p-5"><Image src={logo.src} width={logo.width} height={logo.height} alt={logo.name} sizes="(min-width:1024px) 220px, 45vw" className="max-h-16 w-auto max-w-full object-contain md:max-h-20" /></Reveal>)}
-          </div>
-          <div className="mt-8 md:mt-10">
-            <div className="flex flex-wrap items-center gap-5 rounded-lg border border-line bg-white p-5 md:p-6"><p className="text-sm font-bold text-primary">【{partners.venue.label}】</p><Image src={partners.venue.src} width={partners.venue.width} height={partners.venue.height} alt={partners.venue.name} sizes="80px" className="h-16 md:h-20 w-auto object-contain" /><p className="font-bold">{partners.venue.name}</p></div>
+          <PartnerMarquee logos={partners.logos} pause={partners.pause} play={partners.play} />
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-line pt-6 text-sm text-muted md:mt-8">
+            <p className="font-bold text-primary">【{partners.venue.label}】</p>
+            <Image src={partners.venue.src} width={partners.venue.width} height={partners.venue.height} alt={partners.venue.name} sizes="40px" className="h-9 w-auto md:h-10" />
+            <p className="font-medium text-ink">{partners.venue.name}</p>
           </div>
         </Container>
       </section>

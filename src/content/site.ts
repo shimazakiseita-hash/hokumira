@@ -85,15 +85,17 @@ export const headings = {
   privacy: { eyebrow: "PRIVACY POLICY", title: "プライバシーポリシー" },
 };
 export const partners = {
+  pause: "動きを止める",
+  play: "再生する",
   logos: [
-    { name: "標茶町", src: "/images/partners/shibecha.jpg", width: 816, height: 484 },
-    { name: "しべ推し（標茶町）", src: "/images/partners/shibeoshi.jpg", width: 816, height: 765 },
-    { name: "石狩市", src: "/images/partners/ishikari.jpg", width: 328, height: 160 },
-    { name: "株式会社ブルーブロッサム", src: "/images/partners/blue-blossom.jpg", width: 816, height: 168 },
-    { name: "WINDOW", src: "/images/partners/window.jpg", width: 514, height: 494 },
-    { name: "カレー食堂 心", src: "/images/partners/cocoro.jpg", width: 816, height: 262 },
-    { name: "ソダツクル", src: "/images/partners/sodatsukuru.jpg", width: 816, height: 207 },
-    { name: "BaseMe", src: "/images/partners/baseme.jpg", width: 816, height: 166 },
+    { kind: "municipality", name: "標茶町", src: "/images/partners/shibecha.jpg", width: 816, height: 484 },
+    { kind: "municipality", name: "しべ推し（標茶町）", src: "/images/partners/shibeoshi.jpg", width: 816, height: 765 },
+    { kind: "municipality", name: "石狩市", src: "/images/partners/ishikari.jpg", width: 328, height: 160 },
+    { kind: "company", name: "株式会社ブルーブロッサム", src: "/images/partners/blue-blossom.jpg", width: 816, height: 168 },
+    { kind: "company", name: "WINDOW", src: "/images/partners/window.jpg", width: 514, height: 494 },
+    { kind: "company", name: "カレー食堂 心", src: "/images/partners/cocoro.jpg", width: 816, height: 262 },
+    { kind: "company", name: "ソダツクル", src: "/images/partners/sodatsukuru.jpg", width: 816, height: 207 },
+    { kind: "company", name: "BaseMe", src: "/images/partners/baseme.jpg", width: 816, height: 166 },
   ],
   venue: { label: "会場協賛", name: "EZOHUB TOKYO", src: "/images/partners/ezohub-tokyo.jpg", width: 816, height: 807 },
 };

@@ -178,7 +178,7 @@ textarea {
   .js .hero-line { animation: hero-enter 800ms var(--ease) both; }
   .js .hero-lead { animation: hero-enter 800ms var(--ease) 300ms both; }
   .js .hero-buttons { animation: hero-enter 800ms var(--ease) 420ms both; }
-  .js .hero-silhouette { animation: hero-enter 1200ms var(--ease) both; }
+  .js .hero-silhouette { animation: hero-enter 1200ms var(--ease) both, silhouette-breathe 9s ease-in-out 1200ms infinite; }
 
   .brand-arcs g:nth-child(2) { animation-delay: 1.3s; }
   .brand-arcs g:nth-child(3) { animation-delay: 1.6s; }
@@ -190,7 +190,15 @@ textarea {
 
   .marquee:hover .marquee-track { animation-play-state: paused; }
   .text-link { transition: background-size 500ms var(--ease); }
-  .button { transition: background-size 300ms var(--ease), color 300ms var(--ease); }
+  .button { transition: background-size 300ms var(--ease), color 300ms var(--ease), transform 200ms, box-shadow 200ms; }
+  .button:hover { transform: translateY(-2px); box-shadow: 0 8px 22px color-mix(in srgb, var(--color-primary) 22%, transparent); }
+  .news-arrow { transition: transform 300ms; }
+  a:hover .news-arrow { transform: translateX(4px); }
+  .partner-track { animation: partner-drift var(--dur) linear infinite; }
+  .partner-lane-right .partner-track { animation-direction: reverse; }
+  .partner-lane:hover .partner-track, .is-paused .partner-track { animation-play-state: paused; }
+  @keyframes partner-drift { to { transform: translateX(-50%); } }
+  @keyframes silhouette-breathe { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(1deg); } }
   .business-row { transition: background-color 500ms var(--ease), opacity 700ms var(--ease) var(--delay), transform 700ms var(--ease) var(--delay); }
   .business-row > p:first-child { transition: transform 500ms var(--ease), color 500ms var(--ease); }
   .business-row:hover { background-color: var(--color-base); }
@@ -288,7 +296,21 @@ article.border, .stat-card { border-radius: 8px; }
   .stat-bar span { transition: transform 1200ms ease-out; }
   .result-frame img { transition: transform 450ms ease-out; }
   .result-frame:hover img { transform: scale(1.03); }
+  .result-card img { transition: transform 600ms var(--ease); }
+  .result-card:hover img { transform: scale(1.045); }
 }
 
 .stat-ring { position: absolute; top: 20px; right: 16px; width: 32px; height: 32px; margin: 0; }
 .stat-card:has(.stat-ring) dd { padding-right: 28px; }
+
+.partner-lane { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); padding-block: 20px; }
+.partner-track { display: flex; width: max-content; }
+.partner-group { display: flex; align-items: center; flex-shrink: 0; min-width: 1441px; }
+.partner-item { flex-shrink: 0; padding-right: 40px; }
+@media (min-width: 768px) { .partner-item { padding-right: 64px; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-toggle { display: none; }
+  .partner-lane { overflow-x: auto; mask-image: none; }
+  .partner-group { min-width: 0; }
+  .partner-group[aria-hidden="true"], .partner-item[aria-hidden="true"] { display: none; }
+}
