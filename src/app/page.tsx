@@ -79,7 +79,18 @@ export default function Home() {
           </Reveal>
         </Container>
       </section>
-      <section className="section">
+      <section className="section border-t border-line">
+        <Container>
+          <SectionHeading {...headings.partners} />
+          <PartnerMarquee logos={partners.logos} />
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-line pt-6 text-sm text-muted md:mt-8">
+            <p className="font-bold text-primary">【{partners.venue.label}】</p>
+            <Image src={partners.venue.src} width={partners.venue.width} height={partners.venue.height} alt={partners.venue.name} sizes="40px" className="h-9 w-auto md:h-10" />
+            <p className="font-medium text-ink">{partners.venue.name}</p>
+          </div>
+        </Container>
+      </section>
+      <section className="section border-t border-line">
         <Container>
           <SectionHeading {...headings.business} />
           <div>
@@ -122,17 +133,6 @@ export default function Home() {
                 <div className="mt-auto pt-7"><Link href={`/business#${result.id}`} className="text-link">{ui.more}</Link></div>
               </div>
             </Reveal>)}
-          </div>
-        </Container>
-      </section>
-      <section className="section border-t border-line">
-        <Container>
-          <SectionHeading {...headings.partners} />
-          <PartnerMarquee logos={partners.logos} />
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-line pt-6 text-sm text-muted md:mt-8">
-            <p className="font-bold text-primary">【{partners.venue.label}】</p>
-            <Image src={partners.venue.src} width={partners.venue.width} height={partners.venue.height} alt={partners.venue.name} sizes="40px" className="h-9 w-auto md:h-10" />
-            <p className="font-medium text-ink">{partners.venue.name}</p>
           </div>
         </Container>
       </section>

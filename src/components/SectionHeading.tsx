@@ -11,7 +11,7 @@ export default function SectionHeading({
 }) {
   return (
     <Reveal className="mb-6 md:mb-9">
-      <p className="eyebrow"><EyebrowMark />{eyebrow}</p>
+      {eyebrow && <p className="eyebrow"><EyebrowMark />{eyebrow}</p>}
       <Tag className={`font-bold tracking-wide ${Tag === "h1" ? "text-[30px] md:text-[48px]" : "text-[24px] md:text-[34px]"}`}>
         {title}
       </Tag>

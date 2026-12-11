@@ -111,7 +111,6 @@ a {
 .section {
   padding-block: 64px;
 }
-@media (min-width: 768px) { .home-intro + .section { padding-top: 0; } }
 .hero { position: relative; overflow-x: clip; background: white; }
 .hero-title { letter-spacing: .06em; line-height: 1.5; }
 .hero-silhouette { position: absolute; top: 24px; right: -12%; width: min(90vw, 650px); height: calc(100% + 60px); fill: var(--color-primary); opacity: .11; pointer-events: none; }

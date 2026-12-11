@@ -75,7 +75,7 @@ export const headings = {
   business: { eyebrow: "BUSINESS", title: "事業紹介" },
   supporters: { eyebrow: "SUPPORTERS", title: "協力者の皆さま" },
   results: { eyebrow: "RESULTS", title: "活動実績" },
-  partners: { eyebrow: "PARTNERS", title: "前身団体における連携・協働実績" },
+  partners: { eyebrow: "", title: "前身団体における連携・協働実績" },
   contact: { eyebrow: "CONTACT", title: "お問い合わせ" },
   vision: { eyebrow: "VISION", title: "私たちが目指す未来" },
   advisor: { eyebrow: "ADVISOR", title: "顧問" },
