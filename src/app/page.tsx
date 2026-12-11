@@ -15,6 +15,7 @@ import {
   businesses,
   memberships,
   activityResults,
+  partners,
   ui,
 } from "@/content/site";
 import Container from "@/components/Container";
@@ -120,6 +121,17 @@ export default function Home() {
                 <div className="mt-auto pt-7"><Link href={`/business#${result.id}`} className="text-link">{ui.more}</Link></div>
               </div>
             </Reveal>)}
+          </div>
+        </Container>
+      </section>
+      <section className="section border-t border-line">
+        <Container>
+          <SectionHeading {...headings.partners} />
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-4">
+            {partners.logos.map((logo, i) => <Reveal key={logo.name} delay={i * 40} className="flex h-28 md:h-32 items-center justify-center rounded-lg border border-line bg-white p-5"><Image src={logo.src} width={logo.width} height={logo.height} alt={logo.name} sizes="(min-width:1024px) 220px, 45vw" className="max-h-16 w-auto max-w-full object-contain md:max-h-20" /></Reveal>)}
+          </div>
+          <div className="mt-8 md:mt-10">
+            <div className="flex flex-wrap items-center gap-5 rounded-lg border border-line bg-white p-5 md:p-6"><p className="text-sm font-bold text-primary">【{partners.venue.label}】</p><Image src={partners.venue.src} width={partners.venue.width} height={partners.venue.height} alt={partners.venue.name} sizes="80px" className="h-16 md:h-20 w-auto object-contain" /><p className="font-bold">{partners.venue.name}</p></div>
           </div>
         </Container>
       </section>

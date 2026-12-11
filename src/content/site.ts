@@ -75,6 +75,7 @@ export const headings = {
   business: { eyebrow: "BUSINESS", title: "事業紹介" },
   supporters: { eyebrow: "SUPPORTERS", title: "協力者の皆さま" },
   results: { eyebrow: "RESULTS", title: "活動実績" },
+  partners: { eyebrow: "PARTNERS", title: "前身団体における連携・協働実績" },
   contact: { eyebrow: "CONTACT", title: "お問い合わせ" },
   vision: { eyebrow: "VISION", title: "私たちが目指す未来" },
   advisor: { eyebrow: "ADVISOR", title: "顧問" },
@@ -82,6 +83,19 @@ export const headings = {
   overview: { eyebrow: "OVERVIEW", title: "協会概要" },
   membership: { eyebrow: "MEMBERSHIP", title: "会員制度" },
   privacy: { eyebrow: "PRIVACY POLICY", title: "プライバシーポリシー" },
+};
+export const partners = {
+  logos: [
+    { name: "標茶町", src: "/images/partners/shibecha.jpg", width: 816, height: 484 },
+    { name: "しべ推し（標茶町）", src: "/images/partners/shibeoshi.jpg", width: 816, height: 765 },
+    { name: "石狩市", src: "/images/partners/ishikari.jpg", width: 328, height: 160 },
+    { name: "株式会社ブルーブロッサム", src: "/images/partners/blue-blossom.jpg", width: 816, height: 168 },
+    { name: "WINDOW", src: "/images/partners/window.jpg", width: 514, height: 494 },
+    { name: "カレー食堂 心", src: "/images/partners/cocoro.jpg", width: 816, height: 262 },
+    { name: "ソダツクル", src: "/images/partners/sodatsukuru.jpg", width: 816, height: 207 },
+    { name: "BaseMe", src: "/images/partners/baseme.jpg", width: 816, height: 166 },
+  ],
+  venue: { label: "会場協賛", name: "EZOHUB TOKYO", src: "/images/partners/ezohub-tokyo.jpg", width: 816, height: 807 },
 };
 export const about = {
   vision:
