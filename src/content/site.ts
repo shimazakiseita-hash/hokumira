@@ -89,6 +89,7 @@ export const partners = {
     { kind: "municipality", name: "標茶町", src: "/images/partners/shibecha.jpg", width: 816, height: 484 },
     { kind: "municipality", name: "しべ推し（標茶町）", src: "/images/partners/shibeoshi.jpg", width: 816, height: 765 },
     { kind: "municipality", name: "石狩市", src: "/images/partners/ishikari.jpg", width: 328, height: 160 },
+    { kind: "company", name: "中野マルイ", src: "/images/partners/nakano-marui.svg", width: 937, height: 128 },
     { kind: "company", name: "株式会社ブルーブロッサム", src: "/images/partners/blue-blossom.jpg", width: 816, height: 168 },
     { kind: "company", name: "WINDOW", src: "/images/partners/window.jpg", width: 514, height: 494 },
     { kind: "company", name: "カレー食堂 心", src: "/images/partners/cocoro.jpg", width: 816, height: 262 },
