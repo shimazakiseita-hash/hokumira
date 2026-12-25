@@ -91,6 +91,7 @@ export const partners = {
     { kind: "municipality", name: "石狩市", src: "/images/partners/ishikari.jpg", width: 328, height: 160 },
     { kind: "company", name: "中野マルイ", src: "/images/partners/nakano-marui.svg", width: 937, height: 128 },
     { kind: "company", name: "北海道文化放送（UHB）", src: "/images/partners/uhb.jpg", width: 543, height: 90 },
+    { kind: "company", name: "北海道新聞社 東京支社" },
     { kind: "company", name: "株式会社ブルーブロッサム", src: "/images/partners/blue-blossom.jpg", width: 816, height: 168 },
     { kind: "company", name: "WINDOW", src: "/images/partners/window.jpg", width: 514, height: 494 },
     { kind: "company", name: "カレー食堂 心", src: "/images/partners/cocoro.jpg", width: 816, height: 262 },
