@@ -1,41 +1,66 @@
 # 北海道未来創生協会 公式サイト
 
-Next.js 16 App Router / TypeScript / Tailwind CSS v4。
+一般社団法人北海道未来創生協会の公式ウェブサイトです。
 
-## セットアップ
+https://www.hokkaido-future.com
 
-Node.js 24 を使用します。
+## 概要
+
+北海道を想う人と組織が、立場や世代、地域を越えてつながることを目指す協会の、理念、事業、活動実績を紹介しています。
+
+| ページ | 内容 |
+| --- | --- |
+| [TOP](https://www.hokkaido-future.com) | お知らせ、事業と実績の紹介 |
+| [協会について](https://www.hokkaido-future.com/about) | 目指す未来、理事・顧問、協会概要 |
+| [事業紹介](https://www.hokkaido-future.com/business) | 事業内容、活動実績、会員制度 |
+| [協力者](https://www.hokkaido-future.com/supporters) | 協力者からのメッセージ |
+| [お問い合わせ](https://www.hokkaido-future.com/contact) | お問い合わせフォーム |
+
+## 技術構成
+
+- Next.js 16（App Router）
+- React 19 / TypeScript
+- Tailwind CSS v4
+- Vercel（ホスティング、アクセス解析）
+- Formspree（お問い合わせフォーム）
+
+アニメーションは CSS と標準のブラウザ API で実装し、OS の「視差効果を減らす」設定に対応しています。
+
+## 開発
+
+Node.js 24 で動作を確認しています。
 
 ```bash
-source ~/.nvm/nvm.sh
-nvm use 24.22.2
 npm ci
 cp .env.example .env.local
 npm run dev
 ```
 
-`npm run lint` で静的検証、`npm run build` で本番ビルドを実行します。
-Vercel ではこのディレクトリをプロジェクトルートに指定します。
+http://localhost:3000 で確認できます。
 
-## 環境変数
+```bash
+npm run lint   # 静的検証
+npm run build  # 本番ビルド
+npm test       # E2Eテスト（ダミーの送信先でビルドして実行）
+```
 
-- `NEXT_PUBLIC_SITE_URL`: 本番のサイトURL（予定: https://www.hokkaido-future.com）。未指定時は Vercel の本番URL、次に localhost を使用します。
-  hokumira.vercel.app は上記URLにリダイレクトされます。
-- `NEXT_PUBLIC_FORM_ENDPOINT`: Formspree互換のJSON送信先。未設定時はメールリンクを表示します。ビルド前に設定してください。
-- `GOOGLE_SITE_VERIFICATION=`: Google Search Console の所有権確認コード（未設定時はタグを出力しません）。
-- `VERCEL_ENV=preview`: robots.txt でクロールを禁止します。
+初回のテスト前に `npx playwright install chromium` でブラウザをインストールしてください。
 
-## 更新
+## ディレクトリ構成
 
-全表示文言とメタデータは `src/content/site.ts` で編集します。
-ロゴの原本は `assets/logo/` に保管します（公開対象外）。
-`python3 scripts/generate-logo-assets.py` で公開用ロゴ、アイコン、OGP画像を再生成できます（Pillow が必要）。生成サイズを変更した場合は `src/content/site.ts` の `LOGO` の寸法も更新してください。
+```text
+src/
+  app/         ページ、共通スタイル
+  components/  共通コンポーネント
+  content/     サイトの文言と掲載データ
+  lib/         ユーティリティ
+public/        画像
+assets/        ロゴなどの原本
+scripts/       ロゴ、OGP画像の生成スクリプト
+```
 
+## 権利について
 
-## TODO
+掲載している文章、写真、ロゴの権利は、当協会または各権利者に帰属します。無断での転載、複製、再利用はご遠慮ください。
 
-- フォーム送信先を設定し、実際の送受信を確認。
-- SVG版があれば差し替え。
-- プライバシーポリシーを協会で確認。
-- 本番ドメイン取得・接続と環境変数の設定。
-- 会員制度の未確定条件を確定後に更新。
+詳細は [LICENSE](LICENSE) を参照してください。

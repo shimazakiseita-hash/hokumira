@@ -45,3 +45,6 @@ next-env.d.ts
 
 .browser-cache/
 .qa/
+
+/test-results/
+/playwright-report/
