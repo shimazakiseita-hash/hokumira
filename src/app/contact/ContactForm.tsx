@@ -25,7 +25,7 @@ export default function ContactForm() {
         <a className="button button-primary" href={`mailto:${CONTACT_EMAIL}`}>
           {contact.mailto}
         </a>
-        <p className="mt-5 break-all text-sm text-muted">{CONTACT_EMAIL}</p>
+        <p className="mt-5 break-all text-sm leading-[1.75] text-muted">{CONTACT_EMAIL}</p>
       </div>
     );
   async function submit(e: React.SubmitEvent<HTMLFormElement>) {

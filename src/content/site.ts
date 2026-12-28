@@ -34,11 +34,18 @@ export const nav = [
   { href: "/", label: "TOP" },
   { href: "/about", label: "協会について" },
   { href: "/business", label: "事業紹介" },
-  { href: "/supporters", label: "協力者" },
   { href: "/contact", label: "お問い合わせ" },
 ];
 export const ui = {
   more: "詳しく見る",
+  pageContents: "ページ内の目次",
+  predecessorMore: "前身団体での取り組みを見る",
+  membershipFeeNote: "会費・各特典の提供条件は、確定後に掲載します。",
+  governmentHeading: "自治体の皆さまへ",
+  governmentContact: "自治体のご相談はこちら",
+  expand: "+",
+  collapse: "−",
+  achievementCount: "（{count}件）",
   advisorLink: "顧問紹介を見る",
   membersLink: "理事紹介を見る",
   supportersLink: "協力者の皆さまを見る",
@@ -363,7 +370,7 @@ export const contact = {
   topicsHeading: "こんなご相談をお待ちしています",
   topics: [
     { label: "学生・個人", text: "イベントへの参加や、協会の活動へのご関心" },
-    { label: "企業", text: "会員制度、学校での講演や学生との交流について" },
+    { label: "企業", text: "会員制度、協賛、学校での講演や学生との交流について" },
     { label: "自治体", text: "地域の課題解決に向けた連携のご相談" },
     { label: "教育機関", text: "講演・キャリア教育プログラムのご相談" },
   ],
@@ -451,7 +458,6 @@ export const seo = {
       description:
         "富良野市での探究学習支援の実績や、道内の高校・大学への講師派遣、首都圏の北海道出身学生との交流をご紹介します。",
     },
-    supporters: { title: headings.supporters.title, description: supportersCopy.lead },
     contact: { title: headings.contact.title, description: contact.lead },
     privacy: { title: headings.privacy.title, description: privacy.lead },
   },

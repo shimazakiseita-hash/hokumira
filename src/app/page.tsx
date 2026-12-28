@@ -1,7 +1,6 @@
 import EyebrowMark from "@/components/EyebrowMark";
 import MembershipCard from "@/components/MembershipCard";
 import Reveal from "@/components/Reveal";
-import StatCard from "@/components/StatCard";
 import PredecessorCarousel from "@/components/PredecessorCarousel";
 import PartnerMarquee from "@/components/PartnerMarquee";
 import ResultImages from "@/components/ResultImages";
@@ -13,7 +12,7 @@ import {
   news, marquee, seo, directors, advisors, supporters,
   home,
   headings,
-  intro,
+  intro, mvv,
   businesses,
   memberships,
   activityResults,
@@ -62,17 +61,16 @@ export default function Home() {
         <Container className="grid gap-6 md:grid-cols-[1fr_2fr]">
           <SectionHeading {...headings.about} />
           <Reveal className="space-y-5">
-            {intro.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+            <p>{intro[0]}</p>
+            <div className="py-4"><h3 className="mb-3 text-[16px] font-bold text-primary md:text-lg">{mvv.mission.label}</h3><p className="text-xl leading-relaxed [text-wrap:balance]! font-bold text-primary md:text-2xl">{mvv.mission.text}</p></div>
             <div className="flex items-center gap-5 border-t border-line pt-6">
               <Image {...directors.representative.photo} alt={directors.representative.photo.alt} sizes="120px" style={{ objectPosition: directors.representative.photo.position }} className="aspect-[4/5] w-[120px] shrink-0 rounded-lg object-cover" />
-              <div><p className="text-sm text-primary">{directors.representative.shortRole}</p><h3 className="font-bold">{directors.representative.name}</h3><p className="mt-2 text-sm font-medium text-primary">{directors.representative.catch}</p><Link href="/about#members" className="text-link mt-3 inline-block">{ui.membersLink}</Link></div>
+              <div className="min-w-0"><p className="text-sm text-primary">{directors.representative.shortRole}</p><h3 className="text-[18px] font-bold md:text-[22px]">{directors.representative.name}</h3><p className="mt-2 text-[15px] font-medium text-primary">{directors.representative.catch}</p><Link href="/about#members" className="text-link mt-3 inline-block">{ui.membersLink}</Link></div>
             </div>
             {advisors.map((advisor) => (
               <div key={advisor.name} className="flex items-center gap-5 border-t border-line pt-6">
                 <Image src={advisor.photo.src} width={advisor.photo.width} height={advisor.photo.height} alt={advisor.photo.alt} sizes="120px" style={{ objectPosition: advisor.photo.position }} className="aspect-[4/5] w-[120px] shrink-0 rounded-lg object-cover" />
-                <div className="min-w-0"><p className="text-sm text-primary">{headings.advisor.title}</p><h3 className="font-bold">{advisor.name}</h3><ul className="mt-2 space-y-1 text-sm text-muted">{advisor.roles.slice(0, 2).map((role) => <li key={role}>{role}</li>)}</ul><Link href="/about#advisor" className="text-link mt-3 inline-block">{ui.advisorLink}</Link></div>
+                <div className="min-w-0"><p className="text-sm text-primary">{headings.advisor.title}</p><h3 className="text-[18px] font-bold md:text-[22px]">{advisor.name}</h3><ul className="mt-2 space-y-1 text-sm leading-[1.75] text-muted">{advisor.roles.slice(0, 2).map((role) => <li key={role}>{role}</li>)}</ul><Link href="/about#advisor" className="text-link mt-3 inline-block">{ui.advisorLink}</Link></div>
               </div>
             ))}
             <div className="pt-4">
@@ -85,14 +83,15 @@ export default function Home() {
         <Container>
           <SectionHeading {...headings.partners} />
           <PartnerMarquee logos={partners.logos} />
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-line pt-6 text-sm text-muted md:mt-8">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-line pt-6 text-sm leading-[1.75] text-muted md:mt-8">
             <p className="font-bold text-primary">【{partners.venue.label}】</p>
             <Image src={partners.venue.src} width={partners.venue.width} height={partners.venue.height} alt={partners.venue.name} sizes="40px" className="h-9 w-auto md:h-10" />
             <p className="font-medium text-ink">{partners.venue.name}</p>
           </div>
+          <div className="mt-6 text-center"><Link href="#predecessor" className="text-link">{ui.predecessorMore}</Link></div>
         </Container>
       </section>
-      <section className="section border-t border-line"><Container><div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><SectionHeading {...headings.predecessor} /><p className="mb-8 max-w-2xl text-muted">{predecessor.lead}</p></div></div><PredecessorCarousel items={predecessor.items} prev={predecessor.prev} next={predecessor.next} /><div className="mt-6"><a href={predecessor.link.href} target="_blank" rel="noopener noreferrer" className="text-link">{predecessor.link.label} ↗</a></div></Container></section>
+
       <section className="section border-t border-line">
         <Container>
           <SectionHeading {...headings.business} />
@@ -100,15 +99,34 @@ export default function Home() {
             {businesses.map((b, i) => (
               <Reveal as="article" delay={i * 80} key={b.id} className="business-row grid grid-cols-[2rem_1fr] items-baseline gap-x-4 gap-y-5 border-t border-line py-8 last:border-b md:grid-cols-[48px_1fr_1.4fr_auto] lg:grid-cols-[80px_1fr_1.4fr_auto] md:gap-x-6">
                 <p className="text-sm font-medium tracking-widest text-primary">{b.number}</p>
-                <h3 className="text-lg font-bold">{b.title}</h3>
+                <h3 className="font-bold">{b.title}</h3>
                 <p className="col-span-2 text-[15px] text-muted md:text-[16px] md:col-span-1">{b.summary}</p>
-                <Link href="/business" aria-label={`${b.title} ${ui.more}`} className="text-link col-span-2 justify-self-start whitespace-nowrap md:col-span-1">{ui.more}</Link>
+                <Link href={`/business#${b.id}`} aria-label={`${b.title} ${ui.more}`} className="text-link col-span-2 justify-self-start whitespace-nowrap md:col-span-1">{ui.more}</Link>
               </Reveal>
             ))}
           </div>
         </Container>
       </section>
-      <section className="section border-t border-line bg-[#EEF6E3]">
+      <section className="section bg-base">
+        <Container>
+          <SectionHeading {...headings.results} />
+          <div className="grid gap-8 md:grid-cols-2">
+            {activityResults.map((result) => <Reveal as="article" key={result.id} className="result-card flex flex-col border border-line bg-white">
+              <ResultImages images={result.images} compact />
+              <div className="flex flex-1 flex-col p-6 md:p-8">
+                <h3 className="font-bold">{result.title}</h3>
+                <p className="mt-3 mb-6 text-sm leading-[1.75] text-muted">{result.meta}</p>
+                <p className="text-sm leading-[1.75] text-muted">{result.body}</p>
+                {result.stats[0] && <p className="mt-4 text-sm leading-[1.75] text-muted">{result.caption} {result.stats[0].label} {result.stats[0].value} {result.stats[0].unit}</p>}
+                {result.note && <p className="mt-4 text-xs text-muted">{result.note}</p>}
+                <div className="mt-auto pt-7"><Link href={`/business#${result.id}`} className="text-link">{ui.more}</Link></div>
+              </div>
+            </Reveal>)}
+          </div>
+        </Container>
+      </section>
+      <section id="predecessor" className="section scroll-mt-24 bg-white"><Container><div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><SectionHeading {...headings.predecessor} /><p className="mb-8 max-w-2xl text-muted">{predecessor.lead}</p></div></div><PredecessorCarousel items={predecessor.items} prev={predecessor.prev} next={predecessor.next} /><div className="mt-6"><a href={predecessor.link.href} target="_blank" rel="noopener noreferrer" className="text-link">{predecessor.link.label} ↗</a></div></Container></section>
+      <section className="section bg-[#EEF6E3]">
         <Container>
           <SectionHeading {...headings.membership} />
           <div className="grid gap-5 lg:grid-cols-3">
@@ -118,28 +136,14 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+          <p className="mt-7 text-sm leading-[1.75] text-muted">{ui.membershipFeeNote}</p>
           <div className="mt-8">
             <Link href="/business#membership" className="text-link">{ui.membershipMore}</Link>
           </div>
         </Container>
       </section>
-      <section className="section relative bg-base"><ArcDivider />
-        <Container>
-          <SectionHeading {...headings.results} />
-          <div className="grid gap-8 md:grid-cols-2">
-            {activityResults.map((result) => <Reveal as="article" key={result.id} className="result-card flex flex-col border border-line bg-white">
-              <ResultImages images={result.images} compact />
-              <div className="flex flex-1 flex-col p-6 md:p-8">
-                <h3 className="text-xl font-bold">{result.title}</h3>
-                <p className="mt-3 mb-6 text-sm text-muted">{result.meta}</p>
-                {result.stats[0] ? <StatCard {...result.stats[0]} /> : <p className="text-sm text-muted">{result.body}</p>}
-                <div className="mt-auto pt-7"><Link href={`/business#${result.id}`} className="text-link">{ui.more}</Link></div>
-              </div>
-            </Reveal>)}
-          </div>
-        </Container>
-      </section>
-      <section className="border-y border-line bg-base py-10"><Container><Reveal className="max-w-3xl mx-auto"><p className="eyebrow"><EyebrowMark />{headings.supporters.eyebrow}</p><blockquote className="text-lg font-medium">{supporters[0].excerpt}</blockquote><div className="mt-5 flex items-center gap-4"><Image {...supporters[0].photo} alt={supporters[0].photo.alt} sizes="56px" className="size-14 rounded-full object-cover" /><div><p className="text-sm text-muted">{supporters[0].affiliation}</p><p className="font-bold">{supporters[0].name}</p></div></div><Link href="/supporters" className="text-link mt-5 inline-block">{ui.supportersLink}</Link></Reveal></Container></section>
+
+      <section className="section relative bg-base"><ArcDivider /><Container className="pt-6 md:pt-0"><Reveal className="max-w-3xl mx-auto"><p className="eyebrow"><EyebrowMark />{headings.supporters.eyebrow}</p><blockquote className="text-lg font-medium">{supporters[0].excerpt}</blockquote><div className="mt-5 flex items-center gap-4"><Image {...supporters[0].photo} alt={supporters[0].photo.alt} sizes="56px" className="size-14 rounded-full object-cover" /><div><p className="text-sm leading-[1.75] text-muted">{supporters[0].affiliation}</p><p className="font-bold">{supporters[0].name}</p></div></div><Link href="/about#supporters" className="text-link mt-5 inline-block">{ui.supportersLink}</Link></Reveal></Container></section>
       <div className="marquee" aria-hidden="true"><div className="marquee-track">{[0, 1, 2, 3].map((i) => <span className="marquee-copy" key={i}>{marquee}<span className="marquee-dot">•</span></span>)}</div></div>
       <ContactCta />
     </>

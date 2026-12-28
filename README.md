@@ -11,9 +11,8 @@ https://www.hokkaido-future.com
 | ページ | 内容 |
 | --- | --- |
 | [TOP](https://www.hokkaido-future.com) | お知らせ、事業と実績の紹介 |
-| [協会について](https://www.hokkaido-future.com/about) | 目指す未来、理事・顧問、協会概要 |
+| [協会について](https://www.hokkaido-future.com/about) | 目指す未来、理事・顧問、協会概要、協力者からのメッセージ |
 | [事業紹介](https://www.hokkaido-future.com/business) | 事業内容、活動実績、会員制度 |
-| [協力者](https://www.hokkaido-future.com/supporters) | 協力者からのメッセージ |
 | [お問い合わせ](https://www.hokkaido-future.com/contact) | お問い合わせフォーム |
 
 ## 技術構成

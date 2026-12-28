@@ -1,6 +1,6 @@
 import { test, expect, ORIGIN } from "./fixtures";
 
-const paths = ["/", "/about", "/business", "/supporters", "/contact", "/privacy"];
+const paths = ["/", "/about", "/business", "/contact", "/privacy"];
 
 for (const path of paths) {
   test(`${path}: ページ・内部リンク・画像`, async ({ page }) => {
@@ -43,4 +43,10 @@ for (const path of paths) {
 test("存在しないURLは404", async ({ page }) => {
   const response = await page.goto("/__e2e_nonexistent_page__");
   expect(response?.status()).toBe(404);
+});
+
+test("/supporters は /about#supporters へ移動する", async ({ page }) => {
+  await page.goto("/supporters");
+  await expect(page).toHaveURL((url) => url.pathname === "/about" && url.hash === "#supporters");
+  await expect(page.locator("#supporters")).toBeVisible();
 });

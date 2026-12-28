@@ -17,10 +17,10 @@ export default function Privacy() {
       <div className="section">
         <Container>
           <div className="mx-auto max-w-3xl">
-            <p className="mb-12 text-sm text-muted">{privacy.date}</p>
+            <p className="mb-12 text-sm leading-[1.75] text-muted">{privacy.date}</p>
             {privacy.sections.map((s) => (
               <Reveal as="section" key={s.title} className="mb-10">
-                <h2 className="mb-4 text-xl font-bold">{s.title}</h2>
+                <h2 className="mb-4 text-[18px] md:text-xl font-bold">{s.title}</h2>
                 <p>{s.text}</p>
                 {"showEmail" in s && (
                   <a

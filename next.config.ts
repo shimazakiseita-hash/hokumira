@@ -4,7 +4,12 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   async redirects() {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
-    if (!siteUrl) return [];
+    const supportersRedirect = {
+      source: "/supporters",
+      destination: "/about#supporters",
+      permanent: false,
+    };
+    if (!siteUrl) return [supportersRedirect];
 
     return [
       {
@@ -13,6 +18,7 @@ const nextConfig: NextConfig = {
         destination: `${siteUrl}/:path*`,
         permanent: true,
       },
+      supportersRedirect,
     ];
   },
 };

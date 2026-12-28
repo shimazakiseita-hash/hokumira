@@ -19,17 +19,17 @@ export default function Contact() {
         <Container className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="order-2 lg:order-1 lg:col-span-5 lg:sticky lg:top-28">
             <Reveal>
-              <h2 className="mb-6 text-xl font-bold">{contact.topicsHeading}</h2>
+              <h2 className="mb-6 text-[18px] md:text-xl font-bold">{contact.topicsHeading}</h2>
               <ul className="space-y-5">
                 {contact.topics.map((topic, i) => (
                   <li key={topic.label} className="flex gap-4">
                     <span aria-hidden="true" className={`w-[3px] shrink-0 self-stretch rounded-full ${i === 0 ? "bg-accent" : i === 2 ? "bg-sub" : "bg-primary"}`} />
-                    <div><h3 className="text-sm font-bold text-primary">{topic.label}</h3><p className="mt-1 text-sm text-muted">{topic.text}</p></div>
+                    <div><h3 className="text-[16px] font-bold text-primary">{topic.label}</h3><p className="mt-1 text-sm leading-[1.75] text-muted">{topic.text}</p></div>
                   </li>
                 ))}
               </ul>
               {process.env.NEXT_PUBLIC_FORM_ENDPOINT && <div className="mt-8 border-t border-line pt-7">
-                <h2 className="mb-5 text-lg font-bold">{contact.flowHeading}</h2>
+                <h2 className="mb-5 text-[18px] md:text-xl font-bold">{contact.flowHeading}</h2>
                 <ol>
                   {contact.flow.map((step, i) => (
                     <li key={step} className="relative flex items-start gap-3 pb-5 last:pb-0">
@@ -41,7 +41,7 @@ export default function Contact() {
                 </ol>
               </div>}
               <div className="mt-8 border-t border-line pt-7">
-                <h2 className="mb-2 text-sm font-bold">{contact.emailHeading}</h2>
+                <h2 className="mb-2 text-[18px] md:text-xl font-bold">{contact.emailHeading}</h2>
                 <a href={`mailto:${CONTACT_EMAIL}`} className="text-link">{CONTACT_EMAIL}</a>
               </div>
             </Reveal>
