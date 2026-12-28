@@ -2,6 +2,7 @@ import EyebrowMark from "@/components/EyebrowMark";
 import MembershipCard from "@/components/MembershipCard";
 import Reveal from "@/components/Reveal";
 import StatCard from "@/components/StatCard";
+import PredecessorCarousel from "@/components/PredecessorCarousel";
 import PartnerMarquee from "@/components/PartnerMarquee";
 import ResultImages from "@/components/ResultImages";
 import ArcDivider from "@/components/ArcDivider";
@@ -17,6 +18,7 @@ import {
   memberships,
   activityResults,
   partners,
+  predecessor,
   ui,
 } from "@/content/site";
 import Container from "@/components/Container";
@@ -90,6 +92,7 @@ export default function Home() {
           </div>
         </Container>
       </section>
+      <section className="section border-t border-line"><Container><div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><SectionHeading {...headings.predecessor} /><p className="mb-8 max-w-2xl text-muted">{predecessor.lead}</p></div></div><PredecessorCarousel items={predecessor.items} prev={predecessor.prev} next={predecessor.next} /><div className="mt-6"><a href={predecessor.link.href} target="_blank" rel="noopener noreferrer" className="text-link">{predecessor.link.label} ↗</a></div></Container></section>
       <section className="section border-t border-line">
         <Container>
           <SectionHeading {...headings.business} />

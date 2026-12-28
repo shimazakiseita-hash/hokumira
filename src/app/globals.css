@@ -312,3 +312,14 @@ article.border, .stat-card { border-radius: 8px; }
   .partner-group { min-width: 0; }
   .partner-group[aria-hidden="true"], .partner-item[aria-hidden="true"] { display: none; }
 }
+
+.predecessor-track { scrollbar-width: none; }
+.predecessor-track::-webkit-scrollbar { display: none; }
+.predecessor-text { word-break: normal; line-break: strict; }
+.predecessor-placeholder { background: color-mix(in srgb, var(--color-primary) 6%, white); color: color-mix(in srgb, var(--color-primary) 25%, white); }
+@media (prefers-reduced-motion: no-preference) {
+  .predecessor-card { transition: transform 250ms, box-shadow 250ms; }
+  .predecessor-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px #1a242010; }
+  .predecessor-card img { transition: transform 250ms; }
+  .predecessor-card:hover img { transform: scale(1.045); }
+}

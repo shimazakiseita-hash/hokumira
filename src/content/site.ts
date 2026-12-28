@@ -76,8 +76,10 @@ export const headings = {
   supporters: { eyebrow: "SUPPORTERS", title: "協力者の皆さま" },
   results: { eyebrow: "RESULTS", title: "活動実績" },
   partners: { eyebrow: "", title: "前身団体における連携・協働実績" },
+  predecessor: { eyebrow: "", title: "前身団体での取り組み" },
   contact: { eyebrow: "CONTACT", title: "お問い合わせ" },
-  vision: { eyebrow: "VISION", title: "私たちが目指す未来" },
+  mvv: { eyebrow: "MVV", title: "ミッション・ビジョン・バリュー" },
+  hokkaidoTeam: { eyebrow: "HOKKAIDO TEAM", title: "北海道運営" },
   advisor: { eyebrow: "ADVISOR", title: "顧問" },
   members: { eyebrow: "MEMBERS", title: "理事・顧問紹介" },
   overview: { eyebrow: "OVERVIEW", title: "協会概要" },
@@ -101,9 +103,42 @@ export const partners = {
   ],
   venue: { label: "会場協賛", name: "EZOHUB TOKYO", src: "/images/partners/ezohub-tokyo.jpg", width: 816, height: 807 },
 };
+export type PredecessorItem = {
+  category: string;
+  text: string;
+  href?: string;
+  hrefLabel?: string;
+  image?: { src: string; width: number; height: number; alt: string };
+};
+export const predecessor = {
+  lead: "協会の前身である学生団体 Hokkaidonors として、企業・自治体の皆さまや学生とともに取り組んできた活動です。",
+  link: { label: "Hokkaidonors の活動を見る", href: "https://hokkaidonors.com/activities" },
+  prev: "前へ",
+  next: "次へ",
+  items: [
+    { category: "教育・ワークショップ", text: "木育の考え方を広める林業ワークショップを開催しました。", image: { src: "/images/predecessor/mokuiku.jpg", width: 1200, height: 900, alt: "木育ワークショップの参加者の集合写真" } },
+    { category: "教育・ワークショップ", text: "道南スギを使ったコースター作りを都内で開催しました。", image: { src: "/images/predecessor/coaster.jpg", width: 1143, height: 857, alt: "木製コースター作りの材料と作業の様子" } },
+    { category: "教育・ワークショップ", text: "【富良野市後援】富良野市の高校生を対象に、アントレプレナーシップ教育プログラムを実施しました。", image: { src: "/images/predecessor/furano.jpg", width: 1200, height: 900, alt: "FURANO起業家ゼミの運営メンバーの集合写真" } },
+    { category: "教育・ワークショップ", text: "NoMaps2026にて道内外の大学生が交流する事業立案ワークショップを開催しました。", image: { src: "/images/predecessor/nomaps.jpg", width: 1200, height: 900, alt: "NoMaps2026のワークショップ参加者の集合写真" } },
+    { category: "企業・自治体との共創", text: "札幌市東京事務所様と大学生で事業立案ワークショップを実施しました。", image: { src: "/images/predecessor/sapporo.jpg", width: 1200, height: 900, alt: "札幌市とのワークショップ参加者の集合写真" } },
+    { category: "企業・自治体との共創", text: "石狩市東京事務所様と大学生で事業立案ワークショップを実施しました。", image: { src: "/images/predecessor/ishikari.jpg", width: 1200, height: 900, alt: "石狩市とのワークショップ参加者の集合写真" } },
+    { category: "企業・自治体との共創", text: "北海道新聞社東京支社様と大学生で事業立案ワークショップを実施しました。", image: { src: "/images/predecessor/doshin.jpg", width: 1200, height: 900, alt: "北海道新聞社とのワークショップでの記念写真" } },
+    { category: "企業・自治体との共創", text: "ANAあきんど様と大学生で事業立案ワークショップを実施しました。", image: { src: "/images/predecessor/ana.jpg", width: 1200, height: 900, alt: "ANAあきんどとのワークショップ参加者の集合写真" } },
+    { category: "企業・自治体との共創", text: "北海道文化放送UHB様と大学生で事業立案ワークショップを実施しました。", image: { src: "/images/predecessor/uhb.jpg", width: 1200, height: 900, alt: "北海道文化放送とのワークショップ参加者の集合写真" } },
+    { category: "企業・自治体との共創", text: "株式会社ベースミー様と大学生で事業立案ワークショップを実施しました。", image: { src: "/images/predecessor/baseme.jpg", width: 1104, height: 828, alt: "ベースミーとのワークショップ参加者の集合写真" } },
+    { category: "北海道の魅力発信", text: "錦糸町マルイにて北海道ふるさと納税祭を開催しました。", image: { src: "/images/predecessor/marui.jpg", width: 991, height: 743, alt: "錦糸町マルイの催事に並ぶ北海道の商品" } },
+    { category: "北海道の魅力発信", text: "北海道のソウルフード「スープカレー」のお料理教室を開催しました。", image: { src: "/images/predecessor/soup-curry-class.jpg", width: 1200, height: 900, alt: "スープカレーのお料理教室で調理する参加者" } },
+    { category: "北海道の魅力発信", text: "カレー食堂心様の店舗にて、コラボメニューが販売されました！", image: { src: "/images/predecessor/collab-menu.jpg", width: 1108, height: 831, alt: "カレー食堂心のコラボメニューのスープカレー" } },
+    { category: "北海道の魅力発信", text: "北海道札幌市ふるさと納税公式アカウントにて、北海道の飲食店にコラボ取材させて頂きました！", href: "https://www.instagram.com/reel/DS2IsPijz4o/", hrefLabel: "リールを見る", image: { src: "/images/predecessor/furusato-reel.jpg", width: 1200, height: 900, alt: "取材先の店舗での記念写真" } },
+    { category: "農業体験", text: "千葉に畑を購入し、北海道産のサツマイモを栽培しました。", image: { src: "/images/predecessor/sweet-potato.jpg", width: 1200, height: 900, alt: "畑でサツマイモの苗を植えるメンバー" } },
+    { category: "農業体験", text: "育てたサツマイモの収穫祭を実施しました。", image: { src: "/images/predecessor/harvest.jpg", width: 1200, height: 900, alt: "どなーず農園で収穫したサツマイモを持つメンバー" } },
+    { category: "行政・政策", text: "北海道庁を表敬訪問致しました。", image: { src: "/images/predecessor/docho.jpg", width: 1089, height: 817, alt: "北海道庁への表敬訪問での集合写真" } },
+    { category: "行政・政策", text: "立憲民主党の政党本部にて、代表理事が政策提言を実施しました。", image: { src: "/images/predecessor/policy.jpg", width: 759, height: 569, alt: "立憲民主党本部の演台で話す代表理事" } },
+    { category: "任命", text: "EZOHUB TOKYOのアンバサダーに就任致しました。", image: { src: "/images/predecessor/ezohub.jpg", width: 1108, height: 831, alt: "EZOHUB TOKYOの入口のサイン" } },
+    { category: "任命", text: "万博主催催事にて、学生団体北海道大使に任命されました。", image: { src: "/images/predecessor/ambassador.jpg", width: 1200, height: 900, alt: "認定証を持つ学生活動大使の集合写真" } },
+  ] satisfies PredecessorItem[],
+};
 export const about = {
-  vision:
-    "北海道を想う人と組織が、立場や世代、地域を越えてつながり、ともに挑戦し、北海道の新たな未来を生み出す社会へ。",
   lead: intro[0],
   overview: [
     { label: "名称", value: SITE_NAME },
@@ -116,6 +151,70 @@ export const about = {
       label: "活動目的",
       value:
         "多様な主体の連携を通じた、北海道の次世代育成と新たな挑戦・事業の創出",
+    },
+  ],
+};
+export const mvv = {
+  mission: {
+    label: "Mission｜存在意義",
+    text: "各地に広がる北海道とのつながりを、つながりだけで終わらせず、北海道の未来をつくる力に変える。",
+  },
+  vision: {
+    label: "Vision｜目指す未来",
+    text: "各地で培われた知見・経験・可能性が持続的に還元され、北海道を豊かにする社会。",
+  },
+  valueLabel: "Value｜価値観・行動指針",
+  values: [
+    { title: "垣根を越える", description: "地域・世代・組織・立場の垣根を越え、多様な人や知見をつなぎ、新たな可能性を生み出す。" },
+    { title: "現状を直視する", description: "現場の声や一次情報を大切にし、地域が抱える本質的な課題と向き合う。" },
+    { title: "当事者意識を持つ", description: "地域の未来を誰かに委ねるのではなく、自分事として捉え、自ら考え、行動する。" },
+    { title: "地方創生を身近にする", description: "地方創生を一部の人だけが担う特別なものにせず、誰もがそれぞれの場所や立場から関われるものにする。" },
+    { title: "信頼を積み重ねる", description: "関わるすべての人や組織に誠実に向き合い、一つひとつの行動を通じて、持続的な信頼関係を築く。" },
+    { title: "若者の可能性を信じる", description: "若者の持つ意志や発想、挑戦する力を信じ、その可能性を最大限に発揮できる機会をつくる。" },
+  ],
+};
+export const hokkaidoTeam = {
+  achievementsHeading: "主な活動実績",
+  members: [
+    {
+      name: "藤森 功成", role: "現地統括／北海道大学",
+      photo: { src: "/images/members/fujimori.jpg", width: 480, height: 600, alt: "北海道運営の藤森功成" },
+      catch: "札幌を強く、北海道を強く、面白く",
+      message: "北海道は国内外の知恵と技術を冬の暮らしや農業に取り入れ、独自の文化と産業を育んできました。全国に共通する社会課題が早くから表れる地域でもあります。先人が試行錯誤を重ねて築いた、日本の文化と経済を支える北海道の力を受け継ぎ、道内の若者が地域の課題に挑める機会を増やしていきます。",
+      achievements: [
+        { title: "SHAKE H 2026 学生統括", description: "STARTUP HOKKAIDO実行委員会主催の国際カンファレンス。約30か国・延べ約2,700人参加。" },
+        { title: "HOKKAIDO INNOVATION WEEK 2025", description: "サイドイベント「THE NORTHERN CHALLENGE」運営。" },
+        { title: "2025年 北大祭 全体統括", description: "「北大短角牛を応援し隊」を統括。売上134万円。" },
+        { title: "NoMaps 2025 登壇", description: "教育セッションに登壇。" },
+        { title: "中学・高校で計5回講演", description: "札幌西高校1回、札幌国際情報高校2回、札幌市立月寒中学校1回、立命館慶祥中学校1回。" },
+        { title: "高校生向けアントレプレナーシップ教育", description: "北海道大学で高校生向けイベントを計4回主催・共催。" },
+        { title: "学生コミュニティ「北の結」主宰", description: "道内の大学を巡り、起業や新規事業に関心のある学生をつなぐ交流会を企画。初回は12月6日に北海道大学で開催。" },
+      ],
+    },
+    {
+      name: "西澤 優", role: "北星学園大学",
+      photo: { src: "/images/members/nishizawa.jpg", width: 374, height: 467, alt: "北海道運営の西澤優" },
+      catch: "北海道で受け継ぎたいもの、育てたい機会",
+      message: "将来は北海道で110年以上続く鮮魚店を継ぎ、経営を担います。留学や道外での就職で得た経験を北海道に還元したいという思いから、協会の理念に共感しています。学生団体の運営やアントレプレナーシップ活動で築いた道内の学生とのつながりを生かし、北海道内外の人材や企業をつなぎ、次世代の挑戦を後押しする環境づくりに取り組みます。",
+      achievements: [
+        { title: "学生団体A.R.N. 札幌支部長", description: "札幌・東京・大阪で活動し、団体全体で累計25回開催、744名参加。道内の高校生・大学生の交流機会を創出。" },
+        { title: "NoMaps STUDENTS 2026", description: "イベントの主催・モデレーターを担当。" },
+        { title: "HSFC認定学生アンバサダー", description: "アントレプレナーシップ学生アンバサダーに選出。" },
+        { title: "進路探究セミナー2025 登壇", description: "北ガスアリーナ札幌46で、市立高校7校の生徒約2,000名に登壇。" },
+        { title: "トビタテ！留学JAPAN 高校生コース第10期生", description: "国の留学支援に採択。豪州で探究活動を行い、道内外の留学生・高校生とのネットワークを形成。" },
+      ],
+    },
+    {
+      name: "神 竣也", role: "北星学園大学",
+      photo: { src: "/images/members/jin.jpg", width: 536, height: 670, alt: "北海道運営の神竣也" },
+      catch: "北海道の学生が、次の一歩を踏み出せる場を",
+      message: "約1か月のシドニー留学で、自分から送った一通のメッセージが現地で働く方との出会いと、帰国後の大学での交流会につながりました。私自身も、将来は海外で働きたいと考えています。協会では、道内外や海外で働く方に、今の仕事との出会いや学生時代の経験を直接聞ける場をつくり、北海道の学生が「自分もやってみよう」と一歩を踏み出すきっかけを届けます。",
+      achievements: [
+        { title: "野球部での主将・副主将経験", description: "高校で約100人の部員をまとめる主将を務め、大学では準硬式野球部の副主将として全国大会に出場。北海道選抜としても2試合にフル出場。" },
+        { title: "約1か月のシドニー留学", description: "現地のLinkedIn社員に自ら連絡し、オフィス訪問を実現。シドニー大学の学生との交流プログラムでもリーダーを務めた。" },
+        { title: "北星学園大学での交流企画", description: "留学中の出会いをきっかけに、同大学の卒業生でLinkedInに勤務する方を招き、学生が直接話を聞ける交流会を開催。" },
+        { title: "Red Bull Japanでの学生インターン", description: "札幌を中心にStudent Marketeerとして活動。教授の許可を得て約70人の講義で各席にレッドブルを用意し、学生だけに開缶時刻を伝えて一斉に開ける企画を実施。" },
+      ],
     },
   ],
 };

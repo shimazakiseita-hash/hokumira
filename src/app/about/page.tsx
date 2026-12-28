@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import type { Metadata } from "next";
-import { seo, headings, about, intro, directors, advisors, supportersCopy } from "@/content/site";
+import { seo, headings, about, intro, directors, advisors, supportersCopy, mvv, hokkaidoTeam } from "@/content/site";
 import PageHero from "@/components/PageHero";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
@@ -16,19 +16,36 @@ export default function About() {
   return (
     <>
       <PageHero {...headings.about} />
-      <section className="section">
+      <section id="mvv" className="section scroll-mt-24">
         <Container>
-          <SectionHeading {...headings.vision} />
-          <Reveal className="border-l-4 border-accent bg-base p-7 md:p-12">
-            <p className="max-w-4xl text-2xl leading-relaxed font-bold text-primary md:text-3xl">
-              {about.vision}
-            </p>
-          </Reveal>
-          <Reveal className="mt-12 max-w-[46rem] space-y-6">
+          <Reveal className="mb-12 max-w-[46rem] space-y-6">
             {intro.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </Reveal>
+          <SectionHeading {...headings.mvv} />
+          <div className="space-y-10">
+            {[mvv.mission, mvv.vision].map((item) => (
+              <Reveal key={item.label}>
+                <h3 className="mb-4 text-sm font-bold text-primary">{item.label}</h3>
+                <div className="border-l-4 border-accent bg-base p-7 md:p-12">
+                  <p className="max-w-4xl text-2xl leading-relaxed font-bold text-primary md:text-3xl">{item.text}</p>
+                </div>
+              </Reveal>
+            ))}
+            <Reveal>
+              <h3 className="mb-4 text-sm font-bold text-primary">{mvv.valueLabel}</h3>
+              <ol className="grid gap-8 md:grid-cols-2">
+                {mvv.values.map((value, index) => (
+                  <li key={value.title} className="min-w-0 border-t border-line pt-5">
+                    <span className="text-sm font-medium text-primary">{String(index + 1).padStart(2, "0")}</span>
+                    <h4 className="mt-2 text-[18px] font-bold">{value.title}</h4>
+                    <p className="mt-3 text-[15px] text-muted">{value.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          </div>
         </Container>
       </section>
       <section id="members" className="section scroll-mt-24 border-t border-line bg-white">
@@ -66,6 +83,39 @@ export default function About() {
             <Reveal variant="fade"><Image src={member.photo.src} width={member.photo.width} height={member.photo.height} alt={member.photo.alt} sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, 280px" style={{ objectPosition: member.photo.position }} className="aspect-[4/5] w-full max-w-[280px] rounded-lg object-cover" /></Reveal>
             <Reveal><p className="mb-3 text-sm text-primary">{member.role}</p><h3 className="mb-6 text-2xl font-bold">{member.name}</h3><p data-director-message>{member.message}</p></Reveal>
           </article>)}</div>
+        </Container>
+      </section>
+      <section id="hokkaido-team" className="section scroll-mt-24 border-t border-line bg-white">
+        <Container>
+          <SectionHeading {...headings.hokkaidoTeam} />
+          <div className="space-y-12">
+            {hokkaidoTeam.members.map((member) => (
+              <article key={member.name} className="grid gap-8 border-line not-first:border-t not-first:pt-12 md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12">
+                <Reveal variant="fade">
+                  <Image src={member.photo.src} width={member.photo.width} height={member.photo.height} alt={member.photo.alt} sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, 280px" className="aspect-[4/5] w-full max-w-[280px] rounded-lg object-cover" />
+                </Reveal>
+                <div className="min-w-0">
+                  <Reveal>
+                    <p className="mb-3 text-sm text-primary">{member.role}</p>
+                    <h3 className="text-2xl font-bold">{member.name}</h3>
+                    <p className="mt-5 text-lg font-bold text-primary">{member.catch}</p>
+                    <p className="mt-6 text-[16px]">{member.message}</p>
+                  </Reveal>
+                  <Reveal className="mt-8">
+                    <h4 className="mb-4 text-lg font-bold">{hokkaidoTeam.achievementsHeading}</h4>
+                    <ul className="grid gap-6 lg:grid-cols-2">
+                      {member.achievements.map((item) => (
+                        <li key={item.title} className="min-w-0 border-t border-line pt-4">
+                          <p className="text-[15px] font-bold">{item.title}</p>
+                          <p className="mt-2 text-sm text-muted">{item.description}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                </div>
+              </article>
+            ))}
+          </div>
         </Container>
       </section>
       <section className="section bg-base">
