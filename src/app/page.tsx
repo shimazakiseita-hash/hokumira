@@ -88,11 +88,11 @@ export default function Home() {
             <Image src={partners.venue.src} width={partners.venue.width} height={partners.venue.height} alt={partners.venue.name} sizes="40px" className="h-9 w-auto md:h-10" />
             <p className="font-medium text-ink">{partners.venue.name}</p>
           </div>
-          <div className="mt-6 text-center"><Link href="#predecessor" className="text-link">{ui.predecessorMore}</Link></div>
         </Container>
       </section>
 
-      <section className="section border-t border-line">
+      <section id="predecessor" className="section scroll-mt-24 bg-base"><Container><div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><SectionHeading {...headings.predecessor} /><p className="mb-8 max-w-2xl text-muted">{predecessor.lead}</p></div></div><PredecessorCarousel items={predecessor.items} prev={predecessor.prev} next={predecessor.next} /><div className="mt-6"><a href={predecessor.link.href} target="_blank" rel="noopener noreferrer" className="text-link">{predecessor.link.label} ↗</a></div></Container></section>
+      <section className="section bg-white">
         <Container>
           <SectionHeading {...headings.business} />
           <div>
@@ -125,7 +125,6 @@ export default function Home() {
           </div>
         </Container>
       </section>
-      <section id="predecessor" className="section scroll-mt-24 bg-white"><Container><div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><SectionHeading {...headings.predecessor} /><p className="mb-8 max-w-2xl text-muted">{predecessor.lead}</p></div></div><PredecessorCarousel items={predecessor.items} prev={predecessor.prev} next={predecessor.next} /><div className="mt-6"><a href={predecessor.link.href} target="_blank" rel="noopener noreferrer" className="text-link">{predecessor.link.label} ↗</a></div></Container></section>
       <section className="section bg-[#EEF6E3]">
         <Container>
           <SectionHeading {...headings.membership} />

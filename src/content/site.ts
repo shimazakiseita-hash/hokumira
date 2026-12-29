@@ -39,7 +39,6 @@ export const nav = [
 export const ui = {
   more: "詳しく見る",
   pageContents: "ページ内の目次",
-  predecessorMore: "前身団体での取り組みを見る",
   membershipFeeNote: "会費・各特典の提供条件は、確定後に掲載します。",
   governmentHeading: "自治体の皆さまへ",
   governmentContact: "自治体のご相談はこちら",
